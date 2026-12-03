@@ -600,7 +600,7 @@ export async function addSalesAssociateAction({
   const user = await enforceAuth(["TEAM_LEAD", "SUPER_ADMIN"]);
 
   if (!email || !email.includes("@")) {
-    throw new Error("Invalid email address.");
+    return { success: false, error: "Please enter a valid email address." };
   }
 
   const cleanName = sanitizeInput(name || email.split("@")[0]);
@@ -613,7 +613,18 @@ export async function addSalesAssociateAction({
 
   if (existingUser) {
     if (existingUser.role !== "SALES_ASSOCIATE") {
-      throw new Error(`User with email "${cleanEmail}" already exists as a ${existingUser.role}.`);
+      const roleLabel: Record<string, string> = {
+        SUPER_ADMIN: "Super Admin",
+        TEAM_LEAD: "Team Lead",
+        IT_DEPARTMENT: "IT Department",
+        COMPANY_OWNER: "Company Owner",
+        SALES_ASSOCIATE: "Sales Representative"
+      };
+      const label = roleLabel[existingUser.role] || existingUser.role;
+      return {
+        success: false,
+        error: `This email is already registered as a ${label}. Please use a different email address for this Sales Representative.`
+      };
     }
 
     // Map existing Sales Associate to this Team Lead and request IT approval if pending

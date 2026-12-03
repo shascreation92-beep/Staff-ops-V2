@@ -134,6 +134,8 @@ export default function MyTeamDirectory({ members }: MyTeamDirectoryProps) {
           setAddName("");
           setAddEmail("");
           router.refresh();
+        } else {
+          toast.error(res.error || "Failed to add Sales Representative.");
         }
       } catch (err: any) {
         toast.error(err.message || "Failed to add Sales Representative.");
