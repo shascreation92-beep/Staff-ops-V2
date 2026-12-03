@@ -576,7 +576,8 @@ export default function MasterAccountsList({ initialAccounts, platforms, current
                   outline: "none",
                   resize: "none",
                   fontFamily: "inherit",
-                  background: "#F9FAFB",
+                  background: "rgba(255, 255, 255, 0.05)",
+                  color: "var(--text-primary)",
                   lineHeight: "1.4"
                 }}
               />

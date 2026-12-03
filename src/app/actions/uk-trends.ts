@@ -378,78 +378,61 @@ async function scrapeAndSaveTrends() {
 
     // Clear and batch write to database
     await db.uktrend.deleteMany();
-    
-    // Google
-    for (const item of parsedGoogle) {
-      await db.uktrend.create({
-        data: {
-          id: crypto.randomUUID(),
-          keyword: item.keyword,
-          traffic: item.traffic,
-          spikePercent: item.spikePercent,
-          newsUrl: item.newsUrl,
-          newsTitle: item.newsTitle,
-          newsSource: item.newsSource,
-          category: item.category,
-          source: "GOOGLE"
-        }
-      });
-    }
 
-    // Facebook
-    for (const item of parsedFacebook) {
-      await db.uktrend.create({
-        data: {
-          id: crypto.randomUUID(),
-          keyword: item.keyword,
-          traffic: item.traffic,
-          spikePercent: item.spikePercent,
-          newsUrl: item.newsUrl,
-          newsTitle: item.newsTitle,
-          newsSource: item.newsSource,
-          category: item.category,
-          source: "FACEBOOK",
-          postcode: item.postcode
-        }
-      });
-    }
+    const allTrendsData = [
+      ...parsedGoogle.map((item) => ({
+        id: crypto.randomUUID(),
+        keyword: item.keyword,
+        traffic: item.traffic,
+        spikePercent: item.spikePercent,
+        newsUrl: item.newsUrl,
+        newsTitle: item.newsTitle,
+        newsSource: item.newsSource,
+        category: item.category,
+        source: "GOOGLE" as const
+      })),
+      ...parsedFacebook.map((item) => ({
+        id: crypto.randomUUID(),
+        keyword: item.keyword,
+        traffic: item.traffic,
+        spikePercent: item.spikePercent,
+        newsUrl: item.newsUrl,
+        newsTitle: item.newsTitle,
+        newsSource: item.newsSource,
+        category: item.category,
+        source: "FACEBOOK" as const,
+        postcode: item.postcode
+      })),
+      ...parsedVinted.map((item) => ({
+        id: crypto.randomUUID(),
+        keyword: item.keyword,
+        traffic: item.traffic,
+        spikePercent: item.spikePercent,
+        newsUrl: item.newsUrl,
+        newsTitle: item.newsTitle,
+        newsSource: item.newsSource,
+        category: item.category,
+        source: "VINTED" as const,
+        postcode: item.postcode,
+        apparelSize: item.apparelSize,
+        apparelCondition: item.apparelCondition
+      })),
+      ...parsedEbay.map((item) => ({
+        id: crypto.randomUUID(),
+        keyword: item.keyword,
+        traffic: item.traffic,
+        spikePercent: item.spikePercent,
+        newsUrl: item.newsUrl,
+        newsTitle: item.newsTitle,
+        newsSource: item.newsSource,
+        category: item.category,
+        source: "EBAY" as const,
+        postcode: item.postcode
+      }))
+    ];
 
-    // Vinted
-    for (const item of parsedVinted) {
-      await db.uktrend.create({
-        data: {
-          id: crypto.randomUUID(),
-          keyword: item.keyword,
-          traffic: item.traffic,
-          spikePercent: item.spikePercent,
-          newsUrl: item.newsUrl,
-          newsTitle: item.newsTitle,
-          newsSource: item.newsSource,
-          category: item.category,
-          source: "VINTED",
-          postcode: item.postcode,
-          apparelSize: item.apparelSize,
-          apparelCondition: item.apparelCondition
-        }
-      });
-    }
-
-    // eBay
-    for (const item of parsedEbay) {
-      await db.uktrend.create({
-        data: {
-          id: crypto.randomUUID(),
-          keyword: item.keyword,
-          traffic: item.traffic,
-          spikePercent: item.spikePercent,
-          newsUrl: item.newsUrl,
-          newsTitle: item.newsTitle,
-          newsSource: item.newsSource,
-          category: item.category,
-          source: "EBAY",
-          postcode: item.postcode
-        }
-      });
+    if (allTrendsData.length > 0) {
+      await db.uktrend.createMany({ data: allTrendsData });
     }
 
     return { success: true, count: parsedGoogle.length + parsedFacebook.length + parsedVinted.length + parsedEbay.length };

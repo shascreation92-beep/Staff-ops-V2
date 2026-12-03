@@ -501,7 +501,7 @@ export default function ITManagementDirectory({
             display: "flex",
             alignItems: "center",
             gap: "0.5rem",
-            background: "#F9FAFB",
+            background: "var(--bg-secondary)",
             padding: "0.5rem 0.75rem",
             height: "36px",
             borderRadius: "6px",
@@ -651,7 +651,7 @@ export default function ITManagementDirectory({
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.82rem" }}>
                 <thead>
-                  <tr style={{ background: "#F9FAFB", borderBottom: "1px solid #E5E7EB", textAlign: "left" }}>
+                  <tr style={{ background: "rgba(255, 255, 255, 0.04)", borderBottom: "1px solid var(--border-dim)", textAlign: "left" }}>
                     <th style={{ padding: "0.75rem" }}>Timestamp</th>
                     <th style={{ padding: "0.75rem" }}>Associate / Workstation</th>
                     <th style={{ padding: "0.75rem" }}>Violation Reason</th>
@@ -746,9 +746,9 @@ export default function ITManagementDirectory({
                 onClick={handleExportLaptopCSV}
                 style={{
                   padding: "0.5rem 1rem",
-                  background: "#F3F4F6",
-                  color: "#374151",
-                  border: "1px solid #D1D5DB",
+                  background: "rgba(255, 255, 255, 0.05)",
+                  color: "var(--text-secondary)",
+                  border: "1px solid rgba(255, 255, 255, 0.15)",
                   borderRadius: "6px",
                   fontSize: "0.8rem",
                   fontWeight: 700,
@@ -787,7 +787,7 @@ export default function ITManagementDirectory({
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.82rem" }}>
                 <thead>
-                  <tr style={{ background: "#F9FAFB", borderBottom: "1px solid #E5E7EB", textAlign: "left" }}>
+                  <tr style={{ background: "rgba(255, 255, 255, 0.04)", borderBottom: "1px solid var(--border-dim)", textAlign: "left" }}>
                     <th style={{ padding: "0.75rem" }}>Asset Tag</th>
                     <th style={{ padding: "0.75rem" }}>Serial Number</th>
                     <th style={{ padding: "0.75rem" }}>Brand & Model</th>
@@ -800,32 +800,32 @@ export default function ITManagementDirectory({
                 </thead>
                 <tbody>
                   {laptopAssets.map((asset) => (
-                    <tr key={asset.id} style={{ borderBottom: "1px solid #F3F4F6" }}>
-                      <td style={{ padding: "0.75rem", fontWeight: 800, color: "#1D4ED8" }}>
+                    <tr key={asset.id} style={{ borderBottom: "1px solid var(--border-dim)" }}>
+                      <td style={{ padding: "0.75rem", fontWeight: 800, color: "var(--gold-primary)" }}>
                         {asset.assetTag}
                       </td>
-                      <td style={{ padding: "0.75rem", fontFamily: "monospace", color: "#111827" }}>
+                      <td style={{ padding: "0.75rem", fontFamily: "monospace", color: "var(--text-primary)" }}>
                         {asset.serialNumber}
                       </td>
-                      <td style={{ padding: "0.75rem", fontWeight: 700, color: "#111827" }}>
+                      <td style={{ padding: "0.75rem", fontWeight: 700, color: "var(--text-primary)" }}>
                         {asset.brand} {asset.model || ""}
                       </td>
-                      <td style={{ padding: "0.75rem", color: "#4B5563" }}>
+                      <td style={{ padding: "0.75rem", color: "var(--text-secondary)" }}>
                         <div>{asset.specsCpu || "Intel Core i5"}</div>
-                        <div style={{ fontSize: "0.72rem", color: "#6B7280" }}>{asset.specsRam || "16GB"} RAM | {asset.specsStorage || "512GB"} SSD</div>
+                        <div style={{ fontSize: "0.72rem", color: "var(--text-muted)" }}>{asset.specsRam || "16GB"} RAM | {asset.specsStorage || "512GB"} SSD</div>
                       </td>
-                      <td style={{ padding: "0.75rem", fontWeight: 700, color: "#111827" }}>
+                      <td style={{ padding: "0.75rem", fontWeight: 700, color: "var(--text-primary)" }}>
                         {asset.user?.name || asset.user?.email || (
-                          <span style={{ color: "#9CA3AF", fontStyle: "italic" }}>Unassigned</span>
+                          <span style={{ color: "var(--text-muted)", fontStyle: "italic" }}>Unassigned</span>
                         )}
                       </td>
                       <td style={{ padding: "0.75rem" }}>
                         {asset.laptopPassword ? (
-                          <span style={{ fontFamily: "monospace", background: "#F3F4F6", padding: "0.2rem 0.4rem", borderRadius: "4px" }}>
+                          <span style={{ fontFamily: "monospace", background: "rgba(56, 189, 248, 0.12)", color: "var(--gold-primary)", padding: "0.2rem 0.4rem", borderRadius: "4px" }}>
                             {asset.laptopPassword}
                           </span>
                         ) : (
-                          <span style={{ color: "#9CA3AF" }}>N/A</span>
+                          <span style={{ color: "var(--text-muted)" }}>N/A</span>
                         )}
                       </td>
                       <td style={{ padding: "0.75rem" }}>
@@ -887,18 +887,18 @@ export default function ITManagementDirectory({
               <div key={staff.id} style={{
                 padding: "1.25rem",
                 borderRadius: "8px",
-                border: "1px solid #E5E7EB",
-                background: "#F9FAFB",
+                border: "1px solid var(--border-dim)",
+                background: "rgba(255, 255, 255, 0.04)",
                 display: "flex",
                 flexDirection: "column",
                 gap: "0.75rem"
               }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                   <div>
-                    <h4 style={{ margin: 0, fontSize: "0.95rem", fontWeight: 800, color: "#111827" }}>
+                    <h4 style={{ margin: 0, fontSize: "0.95rem", fontWeight: 800, color: "var(--text-primary)" }}>
                       {staff.name || staff.email}
                     </h4>
-                    <span style={{ fontSize: "0.75rem", color: "#6B7280" }}>
+                    <span style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>
                       {staff.role.replace("_", " ")} {staff.employee?.employeeId && `| ID: ${staff.employee.employeeId}`}
                     </span>
                   </div>
@@ -1323,7 +1323,7 @@ export default function ITManagementDirectory({
                   <div className="form-group">
                     <label className="form-label">Role Designation</label>
                     <div style={{
-                      background: "#F9FAFB",
+                      background: "rgba(255, 255, 255, 0.04)",
                       border: "1px solid var(--border-dim)",
                       borderRadius: "6px",
                       height: "36px",
@@ -1677,7 +1677,7 @@ export default function ITManagementDirectory({
                 <button
                   type="button"
                   onClick={() => setShowAddLaptopModal(false)}
-                  style={{ flex: 1, padding: "0.5rem", borderRadius: "6px", border: "1px solid #D1D5DB", background: "#F3F4F6" }}
+                  style={{ flex: 1, padding: "0.5rem", borderRadius: "6px", border: "1px solid rgba(255, 255, 255, 0.15)", background: "rgba(255, 255, 255, 0.04)", color: "var(--text-secondary)", cursor: "pointer" }}
                 >
                   Cancel
                 </button>

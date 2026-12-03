@@ -2562,7 +2562,7 @@ export default function ChatShard({
                 border: "1px solid var(--border-dim)",
                 borderRadius: "8px",
                 padding: "0.75rem",
-                background: "#F9FAFB",
+                background: "rgba(255, 255, 255, 0.04)",
                 overflowY: "auto",
                 flex: 1,
                 display: "grid",
@@ -3762,7 +3762,7 @@ export default function ChatShard({
                                   style={{
                                     position: "sticky",
                                     top: 0,
-                                    background: "#FFFFFF",
+                                    background: "var(--bg-secondary)",
                                     padding: "0.35rem 0.5rem",
                                     fontSize: "0.68rem",
                                     fontWeight: 800,
@@ -3829,7 +3829,7 @@ export default function ChatShard({
                                   style={{
                                     position: "sticky",
                                     top: 0,
-                                    background: "#FFFFFF",
+                                    background: "var(--bg-secondary)",
                                     padding: "0.35rem 0.5rem",
                                     fontSize: "0.68rem",
                                     fontWeight: 800,
@@ -4706,7 +4706,7 @@ export default function ChatShard({
                 className="input-gold"
                 style={{ width: "100%", padding: "0.65rem 0.8rem", borderRadius: "10px", fontSize: "0.8rem", marginBottom: "0.5rem" }}
               />
-              <div style={{ maxHeight: "140px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "0.25rem", border: "1px solid var(--border-dim)", borderRadius: "10px", padding: "0.5rem 0.75rem", background: "#FFFFFF" }}>
+              <div style={{ maxHeight: "140px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "0.25rem", border: "1px solid var(--border-dim)", borderRadius: "10px", padding: "0.5rem 0.75rem", background: "rgba(255, 255, 255, 0.04)" }}>
                 {users
                   .filter(u => u.id !== currentUser.id && (u.name || "").toLowerCase().includes(memberSearch.toLowerCase()))
                   .map(u => {

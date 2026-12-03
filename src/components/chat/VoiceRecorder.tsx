@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { Mic, Square, Play, Pause, Trash2, Send } from "lucide-react";
+import { toast } from "react-hot-toast";
 
 interface VoiceRecorderProps {
   onSendVoiceNote: (audioUrl: string, durationSeconds: number) => void;
@@ -51,7 +52,7 @@ export function VoiceRecorder({ onSendVoiceNote, onCancel }: VoiceRecorderProps)
       }, 1000);
     } catch (err) {
       console.error("Microphone permission denied or unavailable", err);
-      alert("Microphone permission is required to record voice notes.");
+      toast.error("Microphone permission is required to record voice notes.");
     }
   };
 

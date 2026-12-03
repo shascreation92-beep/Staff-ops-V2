@@ -291,16 +291,16 @@ export async function reportTamperViolationAction(data: {
       select: { id: true, role: true }
     });
 
-    for (const recipient of notifyRecipients) {
-      await db.notification.create({
-        data: {
+    if (notifyRecipients.length > 0) {
+      await db.notification.createMany({
+        data: notifyRecipients.map((recipient) => ({
           id: crypto.randomUUID(),
           userId: recipient.id,
           title: "🚨 Screen Monitoring Tamper Alert",
           message: `VIOLATION ALERT: ${user.name || user.email} (${user.role.replace("_", " ")}) stopped desktop monitoring while On Duty! (${data.reason})`,
           type: "IT_READ_ONLY",
           isRead: false
-        }
+        }))
       });
     }
 

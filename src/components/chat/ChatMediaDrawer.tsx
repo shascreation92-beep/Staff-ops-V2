@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Image, FileText, X, Download, ExternalLink, Music } from "lucide-react";
+import { Image as ImageIcon, FileText, X, Download, ExternalLink, Music } from "lucide-react";
 
 interface MediaItem {
   id: string;
@@ -36,7 +36,7 @@ export function ChatMediaDrawer({ isOpen, onClose, items }: ChatMediaDrawerProps
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3.5 border-b border-slate-800">
         <h3 className="font-semibold text-sm text-slate-100 flex items-center gap-2">
-          <Image className="w-4 h-4 text-cyan-400" />
+          <ImageIcon className="w-4 h-4 text-cyan-400" />
           Shared Media & Files
         </h3>
         <button

@@ -191,7 +191,7 @@ export default function FeedbackDashboard({ initialFeedback, userRole }: Feedbac
       </div>
 
       {/* Filter Bar */}
-      <div className="glass-panel" style={{ padding: "0.85rem 1.25rem", background: "#FFFFFF" }}>
+      <div className="glass-panel" style={{ padding: "0.85rem 1.25rem", background: "var(--card-bg)" }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "0.75rem" }}>
           {/* Search Box */}
           <div className="table-search-wrapper" style={{ width: "260px" }}>
@@ -262,7 +262,7 @@ export default function FeedbackDashboard({ initialFeedback, userRole }: Feedbac
                 key={item.id}
                 className="glass-panel"
                 style={{
-                  background: "#FFFFFF",
+                  background: "var(--card-bg)",
                   padding: "1.25rem 1.5rem",
                   borderLeft: `4px solid ${statBadge.color}`,
                   display: "flex",
@@ -358,8 +358,8 @@ export default function FeedbackDashboard({ initialFeedback, userRole }: Feedbac
                 {/* Admin Reply Box if present */}
                 {item.adminReply && (
                   <div style={{
-                    background: "#F8FAFC",
-                    border: "1px solid #E2E8F0",
+                    background: "rgba(255, 255, 255, 0.04)",
+                    border: "1px solid rgba(255, 255, 255, 0.1)",
                     borderRadius: "8px",
                     padding: "0.75rem 1rem",
                     display: "flex",

@@ -6,6 +6,7 @@ import { X, AlertTriangle } from "lucide-react";
 import { FullscreenModal } from "./PersonalNotesDashboard";
 import { getPersonalNoteByIdAction } from "@/app/actions/personalNotes";
 import { formatDate12h } from "@/lib/date-formatter";
+import { toast } from "react-hot-toast";
 
 interface Toast {
   id: string;
@@ -118,7 +119,7 @@ export function AnnouncementProvider({ children }: { children: React.ReactNode }
         setActiveModalNote(res.note);
       }
     } catch (e: any) {
-      alert(e.message || "Failed to load announcement details.");
+      toast.error(e.message || "Failed to load announcement details.");
     }
   }, [announcements]);
 

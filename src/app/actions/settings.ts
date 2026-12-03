@@ -155,16 +155,16 @@ export async function createAnnouncementAction(formData: z.infer<typeof Announce
 
     const senderDisplay = sender === "COMPANY_HQ" ? "🏢 Company HQ" : "💻 IT Department";
 
-    for (const targetUser of usersToNotify) {
-      await db.notification.create({
-        data: {
+    if (usersToNotify.length > 0) {
+      await db.notification.createMany({
+        data: usersToNotify.map((targetUser) => ({
           id: crypto.randomUUID(),
           userId: targetUser.id,
           title: `📢 New Announcement from [${senderDisplay}]`,
           message: `${cleanTitle}: ${cleanContent.slice(0, 100)}`,
           type: "Announcement",
           isRead: false
-        }
+        }))
       });
     }
 

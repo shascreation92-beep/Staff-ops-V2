@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { User, Users, Lock, Bell, BellOff, Image, Mic } from "lucide-react";
+import { User, Users, Lock, Bell, BellOff, Image as ImageIcon, Mic } from "lucide-react";
 
 interface ChatHeaderProps {
   activeTarget: {
@@ -93,7 +93,7 @@ export function ChatHeader({
           className="p-2 rounded-xl text-slate-400 hover:text-cyan-400 hover:bg-slate-800 transition-colors"
           title="Shared Media & Files"
         >
-          <Image className="w-4 h-4" />
+          <ImageIcon className="w-4 h-4" />
         </button>
 
         <button

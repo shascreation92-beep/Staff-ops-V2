@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
+import { toast } from 'react-hot-toast';
 import { addPlatformAction, archivePlatformAction } from '@/app/actions/settings';
 
 interface Platform {
@@ -34,7 +35,7 @@ const PlatformManager: React.FC<PlatformManagerProps> = ({ platforms, isPending 
       try {
         await archivePlatformAction(id);
       } catch (err: any) {
-        alert(err.message);
+        toast.error(err.message || 'Failed to archive platform.');
       }
     }
   };

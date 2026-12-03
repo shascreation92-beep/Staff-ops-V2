@@ -1452,7 +1452,7 @@ export default function Sidebar({ user, isOpen, setIsOpen }: SidebarProps) {
                    const fbVal = parseFloat(tempFbCost);
                    const vintedVal = parseFloat(tempVintedCost);
                    if (isNaN(fbVal) || fbVal < 0 || isNaN(vintedVal) || vintedVal < 0) {
-                     alert("Please enter valid verification costs.");
+                     toast.error("Please enter valid verification costs.");
                      return;
                    }
                    const successFb = await updateFacebookCost(fbVal);
@@ -1461,7 +1461,7 @@ export default function Sidebar({ user, isOpen, setIsOpen }: SidebarProps) {
                      setShowITConfigOverlay(false);
                      window.location.reload();
                    } else {
-                     alert("Failed to update IT configurations.");
+                     toast.error("Failed to update IT configurations.");
                    }
                  }}
                >

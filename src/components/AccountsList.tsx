@@ -305,12 +305,11 @@ export default function AccountsList({
               "Request to TL submitted by Associate"
             );
             if (res.success) {
-              alert("Your request has been forwarded to your Team Lead successfully.");
+              toast.success("Your request has been forwarded to your Team Lead successfully.");
               router.refresh();
             }
           } catch (err: any) {
-            alert("Error submitting request: " + (err.message || "Unknown error"));
-            toast.error(err.message || "Failed to submit request.");
+            toast.error("Error submitting request: " + (err.message || "Unknown error"));
           } finally {
             setSubmittingId(null);
           }
@@ -335,12 +334,11 @@ export default function AccountsList({
               "Direct submission to IT by Team Lead (TL Personal Account)"
             );
             if (res.success) {
-              alert("Your request has been forwarded directly to the IT Department.");
+              toast.success("Your request has been forwarded directly to the IT Department.");
               router.refresh();
             }
           } catch (err: any) {
-            alert("Error submitting request: " + (err.message || "Unknown error"));
-            toast.error(err.message || "Failed to submit request.");
+            toast.error("Error submitting request: " + (err.message || "Unknown error"));
           } finally {
             setSubmittingId(null);
           }
@@ -360,13 +358,13 @@ export default function AccountsList({
           try {
             const res = await updateAccountStatusAction(accountId, "FORWARDED_TO_IT", "Approved by Team Lead");
             if (res.success) {
-              alert("Approved successfully!");
+              toast.success("Approved successfully!");
               router.refresh();
             } else {
-              alert("Failed to approve.");
+              toast.error("Failed to approve.");
             }
           } catch (err: any) {
-            alert(err.message);
+            toast.error(err.message || "Failed to approve.");
           }
         });
       }
@@ -384,13 +382,13 @@ export default function AccountsList({
           try {
             const res = await updateAccountStatusAction(accountId, "IT_PENDING", "Accepted by IT Department");
             if (res.success) {
-              alert("Request accepted successfully!");
+              toast.success("Request accepted successfully!");
               router.refresh();
             } else {
-              alert("Failed to accept account.");
+              toast.error("Failed to accept account.");
             }
           } catch (err: any) {
-            alert(err.message);
+            toast.error(err.message || "Failed to accept account.");
           }
         });
       }
@@ -410,10 +408,10 @@ export default function AccountsList({
             if (res.success) {
               router.refresh();
             } else {
-              alert("Failed to sort account.");
+              toast.error("Failed to sort account.");
             }
           } catch (err: any) {
-            alert(err.message);
+            toast.error(err.message || "Failed to sort account.");
           }
         });
       }
@@ -427,10 +425,10 @@ export default function AccountsList({
         if (res.success) {
           router.refresh();
         } else {
-          alert("Failed to update issue status.");
+          toast.error("Failed to update issue status.");
         }
       } catch (err: any) {
-        alert(err.message);
+        toast.error(err.message || "Failed to update issue status.");
       }
     });
   };
@@ -826,7 +824,7 @@ export default function AccountsList({
           setActiveAccount(null);
         }
       } catch (err: any) {
-        alert(err.message);
+        toast.error(err.message || "Failed to update status.");
       }
     });
   };
@@ -837,7 +835,7 @@ export default function AccountsList({
     try {
       await updateAccountAdsAction(accountId, tempAdsValue);
     } catch (err: any) {
-      alert(err.message || "Failed to update ads count");
+      toast.error(err.message || "Failed to update ads count");
     }
   };
 
@@ -847,7 +845,7 @@ export default function AccountsList({
       try {
         await verifyAccountAction(accountId, nextVal);
       } catch (err: any) {
-        alert(err.message);
+        toast.error(err.message || "Failed to update verification.");
       }
     }
   };
@@ -1539,11 +1537,11 @@ export default function AccountsList({
                                 textAlign: "center"
                               }}
                             >
-                              <option value="Active" style={{ color: "#22C55E", background: "#FFFFFF" }}>Active</option>
-                              <option value="Marketplace Issue" style={{ color: "var(--color-warning)", background: "#FFFFFF" }}>Marketplace Issue</option>
-                              <option value="Identity Issue" style={{ color: "#0250A1", background: "#FFFFFF" }}>Identity Issue</option>
-                              <option value="Suspended" style={{ color: "var(--color-danger)", background: "#FFFFFF" }}>Suspension Issue</option>
-                              <option value="Code Issue" style={{ color: "#8B5CF6", background: "#FFFFFF" }}>Code Issue</option>
+                              <option value="Active" style={{ color: "#22C55E", background: "#141226" }}>Active</option>
+                              <option value="Marketplace Issue" style={{ color: "var(--color-warning)", background: "#141226" }}>Marketplace Issue</option>
+                              <option value="Identity Issue" style={{ color: "#38BDF8", background: "#141226" }}>Identity Issue</option>
+                              <option value="Suspended" style={{ color: "var(--color-danger)", background: "#141226" }}>Suspension Issue</option>
+                              <option value="Code Issue" style={{ color: "#8B5CF6", background: "#141226" }}>Code Issue</option>
                             </select>
                           ) : (
                             <span 
@@ -2589,7 +2587,7 @@ export default function AccountsList({
                     width: "100%",
                     padding: "0.75rem",
                     fontSize: "0.85rem",
-                    background: "#FFFFFF",
+                    background: "rgba(255, 255, 255, 0.05)",
                     border: "1px solid var(--border-dim)",
                     resize: "none",
                     color: "var(--text-primary)"

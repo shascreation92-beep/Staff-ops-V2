@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useTransition, useEffect } from "react";
+import { toast } from "react-hot-toast";
 import { 
   createAnnouncementAction 
 } from "@/app/actions/settings";
@@ -126,7 +127,7 @@ export default function SettingsShard({
       try {
         await declineInvitationAction("", true, id);
       } catch (err: any) {
-        alert(err.message);
+        toast.error(err.message || "Failed to cancel invitation.");
       }
     }
   };
@@ -400,7 +401,7 @@ export default function SettingsShard({
       try {
         await toggleUserStatusAction(userId, newStatus);
       } catch (err: any) {
-        alert(err.message || "Failed to toggle status.");
+        toast.error(err.message || "Failed to toggle status.");
       }
     });
   };

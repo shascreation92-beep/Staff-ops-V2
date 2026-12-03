@@ -258,12 +258,12 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
               <label style={{
                 padding: "0.45rem 0.85rem",
-                background: "#F3F4F6",
-                border: "1px solid #D1D5DB",
+                background: "rgba(255, 255, 255, 0.05)",
+                border: "1px solid rgba(255, 255, 255, 0.15)",
                 borderRadius: "6px",
                 fontSize: "0.78rem",
                 fontWeight: 700,
-                color: "#374151",
+                color: "var(--text-secondary)",
                 cursor: "pointer",
                 display: "inline-flex",
                 alignItems: "center",
@@ -297,11 +297,11 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
                 flex: 1,
                 padding: "0.6rem",
                 borderRadius: "6px",
-                border: "1px solid #D1D5DB",
-                background: "#F3F4F6",
+                border: "1px solid rgba(255, 255, 255, 0.15)",
+                background: "rgba(255, 255, 255, 0.04)",
                 fontSize: "0.82rem",
                 fontWeight: 700,
-                color: "#374151",
+                color: "var(--text-secondary)",
                 cursor: "pointer"
               }}
             >

@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import { getServerAuthSession } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
+import { z } from "zod";
+
+const itConfigPostSchema = z.object({
+  facebookCost: z.coerce.number().min(0).max(100000).optional(),
+  vintedCost: z.coerce.number().min(0).max(100000).optional(),
+});
 
 export const dynamic = "force-dynamic";
 
@@ -65,14 +71,15 @@ export async function POST(req: Request) {
   }
 
   try {
-    const body = await req.json();
+    const rawBody = await req.json();
+    const parsed = itConfigPostSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid cost configuration values" }, { status: 400 });
+    }
+    const body = parsed.data;
     
     if (body.facebookCost !== undefined) {
-      const fbVal = parseFloat(body.facebookCost);
-      if (isNaN(fbVal) || fbVal < 0) {
-        return NextResponse.json({ error: "Invalid Facebook cost value" }, { status: 400 });
-      }
-      const fbStr = String(fbVal);
+      const fbStr = String(body.facebookCost);
       const existingFbRule = await db.rule.findUnique({
         where: { key_companyId: { key: "facebook_verification_cost", companyId } }
       });
@@ -96,11 +103,7 @@ export async function POST(req: Request) {
     }
 
     if (body.vintedCost !== undefined) {
-      const vintedVal = parseFloat(body.vintedCost);
-      if (isNaN(vintedVal) || vintedVal < 0) {
-        return NextResponse.json({ error: "Invalid Vinted cost value" }, { status: 400 });
-      }
-      const vintedStr = String(vintedVal);
+      const vintedStr = String(body.vintedCost);
       const existingVintedRule = await db.rule.findUnique({
         where: { key_companyId: { key: "vinted_verification_cost", companyId } }
       });
@@ -125,6 +128,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || "Failed to update cost" }, { status: 500 });
+    console.error("API /api/it-config POST error:", error);
+    return NextResponse.json({ error: "Failed to update cost" }, { status: 500 });
   }
 }

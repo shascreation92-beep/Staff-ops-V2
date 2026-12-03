@@ -47,15 +47,15 @@ export async function submitFeedbackAction(data: {
       select: { id: true }
     });
 
-    for (const sa of superAdmins) {
-      await db.notification.create({
-        data: {
+    if (superAdmins.length > 0) {
+      await db.notification.createMany({
+        data: superAdmins.map((sa) => ({
           id: crypto.randomUUID(),
           userId: sa.id,
           title: `💬 New Feedback: ${data.subject.slice(0, 30)}`,
           message: `${user.name || user.email} submitted a ${data.category.replace("_", " ")}: "${data.subject}"`,
           type: "SYSTEM_ALERT"
-        }
+        }))
       });
     }
   } catch (err) {

@@ -134,16 +134,16 @@ export async function createChatGroupAction(formData: { name: string; isPrivate:
       select: { id: true }
     });
 
-    for (const member of validMembers) {
-      if (member.id !== user.id) {
-        await db.chatgroupmember.create({
-          data: {
-            id: crypto.randomUUID(),
-            groupId: groupId,
-            userId: member.id
-          }
-        });
-      }
+    const membersToAdd = validMembers
+      .filter((member) => member.id !== user.id)
+      .map((member) => ({
+        id: crypto.randomUUID(),
+        groupId: groupId,
+        userId: member.id
+      }));
+
+    if (membersToAdd.length > 0) {
+      await db.chatgroupmember.createMany({ data: membersToAdd });
     }
   }
 
@@ -448,31 +448,34 @@ export async function sendGroupMessageAction(
       return false;
     };
 
-    for (const member of members) {
-      if (member.userId === user.id) continue;
-      if (checkUserIsMentioned(message, member.user.name || "")) {
-        await db.notification.create({
-          data: {
-            id: crypto.randomUUID(),
-            userId: member.userId,
-            title: `💬 Mentioned in #${group?.name || "Group"}`,
-            message: `[CHAT_ID:${groupId}] ${user.name || "A colleague"} mentioned you: "${message.length > 60 ? message.slice(0, 60) + "..." : message}"`,
-            type: "CHAT_MENTION",
-            isRead: false,
-            isArchived: false,
-            createdAt: new Date()
-          }
-        });
+    const mentionedMembers = members.filter(
+      (member) => member.userId !== user.id && checkUserIsMentioned(message, member.user.name || "")
+    );
 
-        // Trigger PWA background push notification
-        const pushMsg = `${user.name || "A colleague"} mentioned you: "${message.length > 60 ? message.slice(0, 60) + "..." : message}"`;
-        await sendPushNotification(
-          member.userId,
-          `💬 Mentioned in #${group?.name || "Group"}`,
-          pushMsg,
-          { chatId: groupId }
-        ).catch(err => console.error("Group push notify error:", err));
-      }
+    if (mentionedMembers.length > 0) {
+      const mentionPreview = message.length > 60 ? message.slice(0, 60) + "..." : message;
+      const mentionTitle = `💬 Mentioned in #${group?.name || "Group"}`;
+      const pushMsg = `${user.name || "A colleague"} mentioned you: "${mentionPreview}"`;
+
+      await db.notification.createMany({
+        data: mentionedMembers.map((member) => ({
+          id: crypto.randomUUID(),
+          userId: member.userId,
+          title: mentionTitle,
+          message: `[CHAT_ID:${groupId}] ${pushMsg}`,
+          type: "CHAT_MENTION",
+          isRead: false,
+          isArchived: false,
+          createdAt: new Date()
+        }))
+      });
+
+      await Promise.all(
+        mentionedMembers.map((member) =>
+          sendPushNotification(member.userId, mentionTitle, pushMsg, { chatId: groupId })
+            .catch((err) => console.error("Group push notify error:", err))
+        )
+      );
     }
 
     revalidatePath("/chat-space");

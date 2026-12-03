@@ -458,9 +458,9 @@ export default function SpecialRequestsList({
                         }}
                         disabled={isPending}
                         style={{
-                          background: "#F8FAFC",
-                          color: "#64748B",
-                          border: "1px solid #CBD5E1",
+                          background: "rgba(255, 255, 255, 0.05)",
+                          color: "var(--text-secondary)",
+                          border: "1px solid rgba(255, 255, 255, 0.15)",
                           borderRadius: "6px",
                           padding: "0.35rem 0.75rem",
                           fontSize: "0.72rem",

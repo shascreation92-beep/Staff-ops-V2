@@ -210,7 +210,7 @@ export default function WorkstationTelemetryDashboard() {
 
           {/* Controls */}
           <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", flexWrap: "wrap" }}>
-            <div style={{ display: "flex", alignItems: "center", background: "#F1F5F9", border: "1px solid var(--border-dim)", borderRadius: "8px", padding: "0.2rem" }}>
+            <div style={{ display: "flex", alignItems: "center", background: "var(--bg-secondary)", border: "1px solid var(--border-dim)", borderRadius: "8px", padding: "0.2rem" }}>
               <button
                 onClick={() => { setRefreshInterval(3000); setIsPaused(false); }}
                 style={{
@@ -219,7 +219,7 @@ export default function WorkstationTelemetryDashboard() {
                   fontWeight: 700,
                   borderRadius: "6px",
                   border: "none",
-                  background: refreshInterval === 3000 && !isPaused ? "#FFFFFF" : "transparent",
+                  background: refreshInterval === 3000 && !isPaused ? "rgba(56, 189, 248, 0.15)" : "transparent",
                   color: refreshInterval === 3000 && !isPaused ? "var(--gold-primary)" : "var(--text-muted)",
                   boxShadow: refreshInterval === 3000 && !isPaused ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
                   cursor: "pointer"

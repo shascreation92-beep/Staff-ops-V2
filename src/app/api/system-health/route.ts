@@ -5,6 +5,11 @@ import os from "os";
 import { execSync } from "child_process";
 import fs from "fs";
 import path from "path";
+import { z } from "zod";
+
+const systemHealthPostSchema = z.object({
+  action: z.enum(["restart_pm2", "clear_logs"]),
+});
 
 // Helper to calculate CPU usage percentage
 function getCpuUsage(): number {
@@ -234,8 +239,12 @@ export async function POST(req: Request) {
   }
 
   try {
-    const body = await req.json();
-    const action = body.action;
+    const rawBody = await req.json();
+    const parsed = systemHealthPostSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid action" }, { status: 400 });
+    }
+    const { action } = parsed.data;
 
     if (action === "restart_pm2") {
       if (process.platform !== "win32") {
@@ -254,6 +263,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ error: "Invalid action" }, { status: 400 });
   } catch (e: any) {
-    return NextResponse.json({ error: e.message || "Action failed" }, { status: 500 });
+    console.error("API /api/system-health POST error:", e);
+    return NextResponse.json({ error: "Action failed" }, { status: 500 });
   }
 }

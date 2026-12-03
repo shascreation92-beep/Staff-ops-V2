@@ -40,6 +40,8 @@ model account {
   @@index([updatedById], map: "Account_updatedById_fkey")
   @@index([companyId, status, isArchived])
   @@index([companyId, teamLeadId, status])
+  @@index([createdById, isArchived])
+  @@index([teamLeadId, status, isArchived])
 }
 
 model accounthistory {
@@ -117,6 +119,7 @@ model chatmessage {
   @@index([receiverId], map: "ChatMessage_receiverId_fkey")
   @@index([senderId], map: "ChatMessage_senderId_fkey")
   @@index([senderId, receiverId])
+  @@index([senderId, receiverId, createdAt])
   @@index([receiverId, isRead])
 }
 
@@ -203,6 +206,7 @@ model notification {
   user       user     @relation(fields: [userId], references: [id], onDelete: Cascade, map: "Notification_userId_fkey")
 
   @@index([userId], map: "Notification_userId_fkey")
+  @@index([userId, isArchived, isRead, createdAt])
 }
 
 model platform {
@@ -402,6 +406,8 @@ model personalnote {
   user                 user      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId], map: "PersonalNote_userId_fkey")
+  @@index([userId, isPinned, updatedAt])
+  @@index([sharedFromNoteId])
   @@map("personal_notes")
 }
 
@@ -457,6 +463,7 @@ model chatgroupmessage {
 
   @@index([groupId], map: "ChatGroupMessage_groupId_fkey")
   @@index([senderId], map: "ChatGroupMessage_senderId_fkey")
+  @@index([groupId, createdAt])
 }
 
 model chatpin {
@@ -517,6 +524,7 @@ model specialrequest {
 
   @@index([companyId], map: "SpecialRequest_companyId_fkey")
   @@index([requesterId], map: "SpecialRequest_requesterId_fkey")
+  @@index([companyId, status, createdAt])
 }
 
 model uktrend {
@@ -533,6 +541,9 @@ model uktrend {
   apparelSize      String?  // Size for Vinted trends
   apparelCondition String?  // Condition for Vinted trends
   createdAt        DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([source, category])
 }
 
 model tenanttrendsconfig {
@@ -554,6 +565,9 @@ model itparsedaccount {
   companyId    String
   color        String?
   remarks      String?  @db.Text
+
+  @@index([companyId])
+  @@index([agentId])
 }
 
 model pushsubscription {
