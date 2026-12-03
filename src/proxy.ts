@@ -43,10 +43,6 @@ export async function proxy(req: NextRequest) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
-  if (path.startsWith("/system-health") && !["SUPER_ADMIN", "IT_DEPARTMENT", "COMPANY_OWNER"].includes(token.role as string)) {
-    return NextResponse.redirect(new URL("/", req.url));
-  }
-
   return NextResponse.next();
 }
 
@@ -69,15 +65,12 @@ export const config = {
     "/my-team/:path*",
     "/pending",
     "/personal-notes/:path*",
-    "/screen-telemetry/:path*",
     "/settings/:path*",
     "/special-requests/:path*",
-    "/system-health/:path*",
     "/team-leads/:path*",
     "/team-live-roster/:path*",
     "/team-performance-stats/:path*",
     "/uk-market-trends/:path*",
-    "/user-directory/:path*",
-    "/workstation-telemetry/:path*"
+    "/user-directory/:path*"
   ],
 };

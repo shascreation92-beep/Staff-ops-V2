@@ -3,7 +3,6 @@
 import { db } from "@/lib/db";
 import { enforceAuth } from "@/lib/auth-helpers";
 import { revalidatePath } from "next/cache";
-import { CURRENT_AGENT_VERSION } from "@/lib/agent-version";
 import fs from "fs";
 import path from "path";
 
@@ -507,7 +506,7 @@ export async function getUsersMonitoringStatusAction() {
   for (const u of users) {
     const snap = latestSnapshots.find(s => s.userId === u.id);
     const agentVer = snap?.agentVersion || null;
-    const isOutdated = Boolean(agentVer && agentVer !== CURRENT_AGENT_VERSION);
+    const isOutdated = false;
 
     // Calculate maximum activity timestamp between web session (lastActiveAt) and desktop snapshot (snap.capturedAt)
     let lastActiveTs = u.lastActiveAt ? new Date(u.lastActiveAt).getTime() : 0;

@@ -34,8 +34,6 @@ const COMMANDS: CommandItem[] = [
   { id: "live-roster", title: "Live Duty Roster", category: "Operations", path: "/team-live-roster", icon: Activity },
   { id: "my-team", title: "Team Directory & Performance", category: "Operations", path: "/my-team", icon: Users },
   { id: "leave-requests", title: "Leave Approvals & Calendar", category: "Operations", path: "/leave-requests", icon: Calendar },
-  { id: "telemetry", title: "Workstation Telemetry & System", category: "Infrastructure", path: "/telemetry", icon: Laptop },
-  { id: "screen-telemetry", title: "Screen Captures & Audits", category: "Infrastructure", path: "/screen-telemetry", icon: Shield },
   { id: "it-management", title: "Hardware Assets & VPNs", category: "Infrastructure", path: "/it-management", icon: Database },
   { id: "it-parser", title: "Account Auto-Parser", category: "Infrastructure", path: "/it-parsed-accounts", icon: Sparkles },
   { id: "accounts", title: "Master Accounts Pool", category: "Intelligence", path: "/accounts", icon: Database },

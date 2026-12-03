@@ -1,2 +1,0 @@
-export const CURRENT_AGENT_VERSION = "2.4";
-export const AGENT_VERSION_LABEL = `Agent V-${CURRENT_AGENT_VERSION}`;

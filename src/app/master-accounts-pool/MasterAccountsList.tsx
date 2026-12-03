@@ -121,7 +121,7 @@ export default function MasterAccountsList({ initialAccounts, platforms, current
   const getStatusBadge = (status: string) => {
     const cleanStatus = status.replace(/^IT_/, "").replace(/_/g, " ");
     const isPending = ["PENDING", "PENDING_TL", "PENDING TL"].includes(cleanStatus.toUpperCase());
-    
+
     if (isPending) {
       return (
         <span style={{
@@ -139,7 +139,7 @@ export default function MasterAccountsList({ initialAccounts, platforms, current
         </span>
       );
     }
-    
+
     return (
       <span style={{
         display: "inline-flex",
@@ -180,10 +180,10 @@ export default function MasterAccountsList({ initialAccounts, platforms, current
     try {
       const res = await updateAccount2FACodeAction(editingAccount.id, twoFactorInput);
       if (res.success) {
-        setAccountsList(prev => 
-          prev.map(acc => 
-            acc.id === editingAccount.id 
-              ? { ...acc, comment: twoFactorInput } 
+        setAccountsList(prev =>
+          prev.map(acc =>
+            acc.id === editingAccount.id
+              ? { ...acc, comment: twoFactorInput }
               : acc
           )
         );
@@ -321,8 +321,8 @@ export default function MasterAccountsList({ initialAccounts, platforms, current
             <tbody>
               {paginatedAccounts.map((acc) => {
                 const creatorName = acc.user_account_createdByIdTouser.name || acc.user_account_createdByIdTouser.email;
-                const managerName = acc.user_account_createdByIdTouser.role === "TEAM_LEAD" 
-                  ? "Self" 
+                const managerName = acc.user_account_createdByIdTouser.role === "TEAM_LEAD"
+                  ? "Self"
                   : (acc.user_account_createdByIdTouser.user?.name || "-");
 
                 return (
@@ -523,15 +523,15 @@ export default function MasterAccountsList({ initialAccounts, platforms, current
                   ID Serial: {editingAccount.serialCode}
                 </span>
               </div>
-              <button 
-                type="button" 
-                onClick={() => { setShow2FAModal(false); setEditingAccount(null); }} 
+              <button
+                type="button"
+                onClick={() => { setShow2FAModal(false); setEditingAccount(null); }}
                 style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.85rem", color: "var(--text-muted)", fontWeight: 700 }}
               >
                 ✕
               </button>
             </div>
-            
+
             <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <label style={{ fontSize: "0.7rem", fontWeight: 800, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>

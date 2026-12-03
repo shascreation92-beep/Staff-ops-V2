@@ -174,14 +174,12 @@ export default function UserDirectoryList({ initialUsers, currentUserRole }: Use
     }
 
     return (
-      <a
-        href={`/screen-telemetry?targetUserId=${userId}`}
-        title={`Click to view live screen telemetry audit for this user (${lastSyncStr})`}
+      <div
+        title={lastSyncStr}
         style={{
           display: "inline-flex",
           flexDirection: "column",
           gap: "0.15rem",
-          textDecoration: "none"
         }}
       >
         <span style={{
@@ -212,7 +210,7 @@ export default function UserDirectoryList({ initialUsers, currentUserRole }: Use
         <span style={{ fontSize: "0.68rem", color: "var(--text-muted)", marginLeft: "0.2rem" }}>
           {lastSyncStr}
         </span>
-      </a>
+      </div>
     );
   };
 

@@ -311,14 +311,12 @@ export default function SettingsShard({
     }
 
     return (
-      <a
-        href={`/screen-telemetry?targetUserId=${userId}`}
-        title={`Click to view live screen telemetry audit for this user (${lastSyncStr})`}
+      <div
+        title={lastSyncStr}
         style={{
           display: "inline-flex",
           flexDirection: "column",
           gap: "0.15rem",
-          textDecoration: "none"
         }}
       >
         <span style={{
@@ -349,7 +347,7 @@ export default function SettingsShard({
         <span style={{ fontSize: "0.68rem", color: "var(--text-muted)", marginLeft: "0.2rem" }}>
           {lastSyncStr}
         </span>
-      </a>
+      </div>
     );
   };
 
@@ -582,51 +580,6 @@ export default function SettingsShard({
             <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" style={{ display: "inline-block" }} />
             ACTIVE: {activeStaff}
           </div>
-
-          <a
-            href="/api/download-agent?pass=Mango@9090"
-            download="StaffOps-Agent-Setup.zip"
-            style={{
-              height: "36px",
-              background: "linear-gradient(135deg, #0077B6, #023E8A)",
-              color: "#FFFFFF",
-              borderRadius: "8px",
-              padding: "0 0.85rem",
-              fontSize: "0.8rem",
-              fontWeight: 700,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.4rem",
-              textDecoration: "none",
-              boxShadow: "0 2px 6px rgba(2, 62, 138, 0.3)"
-            }}
-          >
-            <Download size={15} />
-            <span>Download Workstation Security Sync (.exe)</span>
-          </a>
-
-          <a
-            href="/desktop-agent/Uninstall-StaffOps-Workstation.bat"
-            download
-            title="Download 1-Click Uninstaller script"
-            style={{
-              height: "36px",
-              background: "rgba(255, 255, 255, 0.04)",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
-              color: "#94A3B8",
-              borderRadius: "8px",
-              padding: "0 0.85rem",
-              fontSize: "0.8rem",
-              fontWeight: 600,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.4rem",
-              textDecoration: "none"
-            }}
-          >
-            <Trash2 size={15} />
-            <span>Uninstaller (.bat)</span>
-          </a>
           <div style={{
             height: "36px",
             background: "rgba(239, 68, 68, 0.12)",
