@@ -248,17 +248,19 @@ export async function reportTamperViolationAction(data: {
   reason: string;
   details?: string;
   targetUserId?: string;
+  secretToken?: string;
 }) {
   let user: any = null;
-  if (data.targetUserId) {
+  const expectedToken = process.env.STAFFOPS_SECRET_TOKEN;
+
+  if (data.targetUserId && data.secretToken && expectedToken && data.secretToken === expectedToken) {
     user = await db.user.findUnique({ where: { id: data.targetUserId } });
-  }
-  if (!user) {
+  } else {
     user = await enforceAuth().catch(() => null);
   }
 
   if (!user) {
-    return { success: false, error: "User context not identified." };
+    return { success: false, error: "Unauthorized: User context not identified." };
   }
 
   try {

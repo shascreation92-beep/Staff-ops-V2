@@ -37,6 +37,10 @@ export async function sendInvitationAction(formData: z.infer<typeof InviteSchema
 
   try {
     if (existingUser) {
+      if (inviter.role !== "SUPER_ADMIN" && (!targetCompanyId || existingUser.companyId !== targetCompanyId)) {
+        throw new Error("Forbidden: Cannot send upgrade invitations to users in another company.");
+      }
+
       if (existingUser.role === role) {
         throw new Error(`User with email "${email}" already holds the "${role}" role.`);
       }
@@ -161,7 +165,11 @@ export async function acceptUpgradeAction(notificationId: string) {
 }
 
 export async function acceptJoinAction(userId: string) {
-  // Can be called by the user themselves in the pending state
+  const session = await getServerAuthSession();
+  if (!session?.user?.id || session.user.id !== userId) {
+    throw new Error("Unauthorized: You can only accept your own invitation.");
+  }
+
   const pendingUser = await db.user.findUnique({
     where: { id: userId }
   });
@@ -204,14 +212,38 @@ export async function acceptJoinAction(userId: string) {
 
 export async function declineInvitationAction(notificationId: string, isNewJoin: boolean, pendingUserId?: string) {
   if (isNewJoin) {
+    const session = await getServerAuthSession();
+    if (!session?.user?.id) {
+      throw new Error("Unauthorized: Authentication required.");
+    }
+
     const targetId = pendingUserId;
     if (!targetId) throw new Error("User ID is required to decline new join.");
+
+    const targetUser = await db.user.findUnique({
+      where: { id: targetId },
+      select: { id: true, status: true, companyId: true }
+    });
+
+    if (!targetUser || targetUser.status !== "PENDING") {
+      throw new Error("Only pending invitations can be declined or cancelled.");
+    }
+
+    const isSelf = session.user.id === targetId;
+    if (!isSelf) {
+      const caller = await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER", "TEAM_LEAD"]);
+      if (caller.role !== "SUPER_ADMIN" && targetUser.companyId !== caller.companyId) {
+        throw new Error("Forbidden: Cannot cancel invitations outside your company.");
+      }
+    }
 
     try {
       // Decline: delete the temporary pending user
       await db.user.delete({
         where: { id: targetId }
       });
+      revalidatePath("/");
+      revalidatePath("/settings");
       return { success: true };
     } catch (error: any) {
       throw new Error(error.message || "Failed to decline invitation.");
@@ -220,6 +252,14 @@ export async function declineInvitationAction(notificationId: string, isNewJoin:
     // It's an upgrade notification
     const user = await enforceAuth();
     try {
+      const existingNotif = await db.notification.findUnique({
+        where: { id: notificationId },
+        select: { id: true, userId: true }
+      });
+      if (!existingNotif || existingNotif.userId !== user.id) {
+        throw new Error("Forbidden: Notification not found or does not belong to you.");
+      }
+
       await db.notification.delete({
         where: { id: notificationId }
       });
@@ -764,8 +804,8 @@ export async function approveSalesAssociateAction(formData: z.infer<typeof Appro
 
 export async function updateUserPasswordAction(newPassword: string) {
   const currentUser = await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER"]);
-  if (!newPassword || !newPassword.trim()) {
-    throw new Error("Password cannot be empty.");
+  if (!newPassword || newPassword.trim().length < 6) {
+    throw new Error("Password must be at least 6 characters.");
   }
 
   try {

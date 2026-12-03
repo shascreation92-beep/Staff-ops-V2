@@ -161,65 +161,70 @@ function getRecentLogs(linesCount = 25) {
 }
 
 export async function GET() {
-  const session = await getServerSession(authOptions);
-  if (!session?.user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    // Restrict to Super Admin or IT Lead
+    const role = session.user.role;
+    if (role !== "SUPER_ADMIN" && role !== "IT_DEPARTMENT" && role !== "COMPANY_OWNER") {
+      return NextResponse.json({ error: "Forbidden: Access restricted to Super Admin" }, { status: 403 });
+    }
+
+    const cpus = os.cpus();
+    const totalMem = os.totalmem();
+    const freeMem = os.freemem();
+    const usedMem = totalMem - freeMem;
+    const memUsagePercent = Math.round((usedMem / totalMem) * 100);
+
+    const cpuUsagePercent = getCpuUsage();
+    const disk = getDiskSpace();
+    const pm2 = getPm2Stats();
+    const logs = getRecentLogs(30);
+
+    const memoryUsageNode = process.memoryUsage();
+
+    return NextResponse.json({
+      timestamp: new Date().toISOString(),
+      system: {
+        hostname: os.hostname(),
+        platform: os.platform(),
+        arch: os.arch(),
+        uptimeSeconds: os.uptime(),
+        loadAvg: os.loadavg().map(l => Math.round(l * 100) / 100)
+      },
+      cpu: {
+        model: cpus[0]?.model || "Generic CPU",
+        cores: cpus.length,
+        usagePercent: cpuUsagePercent
+      },
+      memory: {
+        totalMb: Math.round(totalMem / (1024 * 1024)),
+        usedMb: Math.round(usedMem / (1024 * 1024)),
+        freeMb: Math.round(freeMem / (1024 * 1024)),
+        totalGb: Math.round((totalMem / (1024 * 1024 * 1024)) * 10) / 10,
+        usedGb: Math.round((usedMem / (1024 * 1024 * 1024)) * 10) / 10,
+        freeGb: Math.round((freeMem / (1024 * 1024 * 1024)) * 10) / 10,
+        usagePercent: memUsagePercent
+      },
+      nodeProcess: {
+        pid: process.pid,
+        nodeVersion: process.version,
+        heapUsedMb: Math.round(memoryUsageNode.heapUsed / (1024 * 1024)),
+        heapTotalMb: Math.round(memoryUsageNode.heapTotal / (1024 * 1024)),
+        rssMb: Math.round(memoryUsageNode.rss / (1024 * 1024)),
+        uptimeSeconds: Math.round(process.uptime())
+      },
+      disk,
+      pm2,
+      logs
+    });
+  } catch (err) {
+    console.error("API /api/system-health GET error:", err);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
-
-  // Restrict to Super Admin or IT Lead
-  const role = session.user.role;
-  if (role !== "SUPER_ADMIN" && role !== "IT_DEPARTMENT" && role !== "COMPANY_OWNER") {
-    return NextResponse.json({ error: "Forbidden: Access restricted to Super Admin" }, { status: 403 });
-  }
-
-  const cpus = os.cpus();
-  const totalMem = os.totalmem();
-  const freeMem = os.freemem();
-  const usedMem = totalMem - freeMem;
-  const memUsagePercent = Math.round((usedMem / totalMem) * 100);
-
-  const cpuUsagePercent = getCpuUsage();
-  const disk = getDiskSpace();
-  const pm2 = getPm2Stats();
-  const logs = getRecentLogs(30);
-
-  const memoryUsageNode = process.memoryUsage();
-
-  return NextResponse.json({
-    timestamp: new Date().toISOString(),
-    system: {
-      hostname: os.hostname(),
-      platform: os.platform(),
-      arch: os.arch(),
-      uptimeSeconds: os.uptime(),
-      loadAvg: os.loadavg().map(l => Math.round(l * 100) / 100)
-    },
-    cpu: {
-      model: cpus[0]?.model || "Generic CPU",
-      cores: cpus.length,
-      usagePercent: cpuUsagePercent
-    },
-    memory: {
-      totalMb: Math.round(totalMem / (1024 * 1024)),
-      usedMb: Math.round(usedMem / (1024 * 1024)),
-      freeMb: Math.round(freeMem / (1024 * 1024)),
-      totalGb: Math.round((totalMem / (1024 * 1024 * 1024)) * 10) / 10,
-      usedGb: Math.round((usedMem / (1024 * 1024 * 1024)) * 10) / 10,
-      freeGb: Math.round((freeMem / (1024 * 1024 * 1024)) * 10) / 10,
-      usagePercent: memUsagePercent
-    },
-    nodeProcess: {
-      pid: process.pid,
-      nodeVersion: process.version,
-      heapUsedMb: Math.round(memoryUsageNode.heapUsed / (1024 * 1024)),
-      heapTotalMb: Math.round(memoryUsageNode.heapTotal / (1024 * 1024)),
-      rssMb: Math.round(memoryUsageNode.rss / (1024 * 1024)),
-      uptimeSeconds: Math.round(process.uptime())
-    },
-    disk,
-    pm2,
-    logs
-  });
 }
 
 export async function POST(req: Request) {

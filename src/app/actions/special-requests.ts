@@ -408,6 +408,10 @@ export async function requestUserDeletionAction(targetUserId: string, reason?: s
     return { success: false, error: "Member not found." };
   }
 
+  if (requester.role !== "SUPER_ADMIN" && (!requester.companyId || targetUser.companyId !== requester.companyId)) {
+    return { success: false, error: "Forbidden: Cannot request deletion for a member outside your company." };
+  }
+
   const companyId = targetUser.companyId || requester.companyId || "";
   if (!companyId) {
     return { success: false, error: "No company context found for member." };
@@ -502,6 +506,10 @@ export async function approveUserDeletionITAction(requestId: string) {
 
   if (!ticket) {
     return { success: false, error: "Deletion request ticket not found." };
+  }
+
+  if (itUser.role !== "SUPER_ADMIN" && (!itUser.companyId || ticket.companyId !== itUser.companyId)) {
+    return { success: false, error: "Forbidden: Cross-tenant deletion denied." };
   }
 
   let parsedPayload: any = {};
@@ -606,6 +614,14 @@ export async function rejectUserDeletionITAction(requestId: string, reason?: str
 
   if (!ticket) {
     return { success: false, error: "Deletion request ticket not found." };
+  }
+
+  if (itUser.role !== "SUPER_ADMIN" && (!itUser.companyId || ticket.companyId !== itUser.companyId)) {
+    return { success: false, error: "Forbidden: Cross-tenant rejection denied." };
+  }
+
+  if (itUser.role !== "SUPER_ADMIN" && (!itUser.companyId || ticket.companyId !== itUser.companyId)) {
+    return { success: false, error: "Forbidden: Cross-tenant deletion denied." };
   }
 
   let parsedPayload: any = {};

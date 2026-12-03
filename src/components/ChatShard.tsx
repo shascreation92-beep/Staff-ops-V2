@@ -638,7 +638,7 @@ export default function ChatShard({
     pollGroups();
     const interval = setInterval(handlePoll, 15000);
     return () => clearInterval(interval);
-  }, [activeContact, mutedGroups, isDnd, joinedGroups]);
+  }, [activeContact, mutedGroups, isDnd]);
 
   // Smart Scroll to bottom logic
   const lastMessageCount = useRef(messages.length);

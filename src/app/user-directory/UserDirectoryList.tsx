@@ -448,10 +448,11 @@ export default function UserDirectoryList({ initialUsers, currentUserRole }: Use
               <div className="glass-panel" style={{
                 width: "100%",
                 maxWidth: "460px",
-                background: "#FFFFFF",
+                background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
+                border: "1px solid rgba(255, 255, 255, 0.12)",
                 borderRadius: "16px",
                 padding: "2rem",
-                boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
+                boxShadow: "0 20px 50px rgba(0, 0, 0, 0.6)",
                 position: "relative"
               }}>
                 <button
@@ -463,44 +464,44 @@ export default function UserDirectoryList({ initialUsers, currentUserRole }: Use
                     background: "none",
                     border: "none",
                     cursor: "pointer",
-                    color: "#64748B"
+                    color: "var(--text-muted)"
                   }}
                 >
                   <X size={20} />
                 </button>
 
                 <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1.25rem" }}>
-                  <div style={{ width: "42px", height: "42px", borderRadius: "10px", background: "rgba(0, 119, 182, 0.1)", display: "flex", alignItems: "center", justifyContent: "center", color: "#0077B6" }}>
+                  <div style={{ width: "42px", height: "42px", borderRadius: "10px", background: "rgba(56, 189, 248, 0.12)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--gold-primary)" }}>
                     <Key size={22} />
                   </div>
                   <div>
-                    <h3 style={{ fontSize: "1.1rem", fontWeight: 800, margin: 0, color: "#0F172A" }}>
-                      IT Approval & Password Assignment
+                    <h3 style={{ fontSize: "1.1rem", fontWeight: 800, margin: 0, color: "var(--text-primary)" }}>
+                      IT Approval &amp; Password Assignment
                     </h3>
-                    <p style={{ fontSize: "0.8rem", color: "#64748B", margin: 0 }}>
+                    <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", margin: 0 }}>
                       Set official credentials to activate account.
                     </p>
                   </div>
                 </div>
 
                 <div style={{
-                  background: "#F8FAFC",
-                  border: "1px solid #E2E8F0",
+                  background: "rgba(255, 255, 255, 0.04)",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
                   borderRadius: "8px",
                   padding: "0.85rem",
                   marginBottom: "1.25rem"
                 }}>
-                  <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#0F172A" }}>
+                  <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--text-primary)" }}>
                     {selectedUser.name || "Sales Representative"}
                   </div>
-                  <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.15rem" }}>
+                  <div style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.15rem" }}>
                     {selectedUser.email}
                   </div>
                 </div>
 
                 <form onSubmit={handleITApprove} style={{ display: "flex", flexDirection: "column", gap: "1.1rem" }}>
                   <div>
-                    <label style={{ display: "block", fontSize: "0.8rem", fontWeight: 700, color: "#334155", marginBottom: "0.35rem" }}>
+                    <label style={{ display: "block", fontSize: "0.8rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "0.35rem" }}>
                       Assign Account Password <span style={{ color: "#EF4444" }}>*</span>
                     </label>
                     <input
@@ -513,12 +514,14 @@ export default function UserDirectoryList({ initialUsers, currentUserRole }: Use
                         width: "100%",
                         padding: "0.65rem 0.85rem",
                         borderRadius: "8px",
-                        border: "1px solid #CBD5E1",
+                        border: "1px solid rgba(255, 255, 255, 0.15)",
+                        background: "rgba(255, 255, 255, 0.05)",
+                        color: "var(--text-primary)",
                         fontSize: "0.85rem",
                         outline: "none"
                       }}
                     />
-                    <span style={{ fontSize: "0.75rem", color: "#64748B", display: "block", marginTop: "0.35rem" }}>
+                    <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", display: "block", marginTop: "0.35rem" }}>
                       Only this password assigned by IT will grant login access to the representative.
                     </span>
                   </div>
@@ -531,9 +534,9 @@ export default function UserDirectoryList({ initialUsers, currentUserRole }: Use
                         flex: 1,
                         padding: "0.65rem",
                         borderRadius: "8px",
-                        border: "1px solid #CBD5E1",
-                        background: "#F8FAFC",
-                        color: "#475569",
+                        border: "1px solid rgba(255, 255, 255, 0.15)",
+                        background: "rgba(255, 255, 255, 0.04)",
+                        color: "var(--text-secondary)",
                         fontWeight: 600,
                         fontSize: "0.85rem",
                         cursor: "pointer"

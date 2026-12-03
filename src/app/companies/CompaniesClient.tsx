@@ -192,7 +192,8 @@ export default function CompaniesClient({ initialCompanies }: CompaniesClientPro
 
   // Copy Credentials to Clipboard
   const handleCopyCredentials = (emailStr: string, passStr: string) => {
-    const text = `Worknode SaaS Login Credentials\n-------------------------------\nCompany: ${createdCredentials?.companyName || ""}\nOwner Name: ${createdCredentials?.ownerName || ""}\nLogin Email: ${emailStr}\nPassword: ${passStr}\nLogin URL: http://localhost:3000/auth/signin`;
+    const origin = typeof window !== "undefined" ? window.location.origin : "https://worknode.live";
+    const text = `Worknode SaaS Login Credentials\n-------------------------------\nCompany: ${createdCredentials?.companyName || ""}\nOwner Name: ${createdCredentials?.ownerName || ""}\nLogin Email: ${emailStr}\nPassword: ${passStr}\nLogin URL: ${origin}/auth/signin`;
     navigator.clipboard.writeText(text);
     setCopied(true);
     toast.success("Credentials copied to clipboard!");

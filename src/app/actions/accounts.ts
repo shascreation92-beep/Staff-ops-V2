@@ -141,6 +141,10 @@ export async function updateAccountStatusAction(
     throw new Error("Account not found.");
   }
 
+  if (user.role !== "SUPER_ADMIN" && (!user.companyId || account.companyId !== user.companyId)) {
+    throw new Error("UNAUTHORIZED: Cross-tenant account access denied.");
+  }
+
   // Multi-tenant check
   if (user.role !== "SUPER_ADMIN" && account.companyId !== user.companyId) {
     throw new Error("UNAUTHORIZED: Access to another company's account is forbidden.");
@@ -412,6 +416,10 @@ export async function verifyAccountAction(accountId: string, verify: boolean) {
     throw new Error("Account not found.");
   }
 
+  if (user.role !== "SUPER_ADMIN" && (!user.companyId || account.companyId !== user.companyId)) {
+    throw new Error("UNAUTHORIZED: Cross-tenant account access denied.");
+  }
+
   if (user.role !== "SUPER_ADMIN" && account.companyId !== user.companyId) {
     throw new Error("UNAUTHORIZED");
   }
@@ -469,6 +477,10 @@ export async function updateAccountAdsAction(accountId: string, adsCount: number
 
   if (!account) {
     throw new Error("Account not found.");
+  }
+
+  if (user.role !== "SUPER_ADMIN" && (!user.companyId || account.companyId !== user.companyId)) {
+    throw new Error("UNAUTHORIZED: Cross-tenant account access denied.");
   }
 
   if (user.role !== "SUPER_ADMIN" && account.companyId !== user.companyId) {
@@ -671,8 +683,8 @@ export async function approveAndAssignPasswordITAction({
   try {
     const itUser = await enforceAuth(["IT_DEPARTMENT", "SUPER_ADMIN", "COMPANY_OWNER"]);
 
-    if (!password || password.trim().length < 3) {
-      return { success: false, error: "Password must be at least 3 characters." };
+    if (!password || password.trim().length < 6) {
+      return { success: false, error: "Password must be at least 6 characters." };
     }
 
     const targetUser = await db.user.findUnique({
@@ -681,6 +693,10 @@ export async function approveAndAssignPasswordITAction({
 
     if (!targetUser) {
       return { success: false, error: "User not found." };
+    }
+
+    if (itUser.role !== "SUPER_ADMIN" && (!itUser.companyId || targetUser.companyId !== itUser.companyId)) {
+      return { success: false, error: "Forbidden: Cross-tenant access denied." };
     }
 
     const hashedPassword = await hashPassword(password.trim());
@@ -955,6 +971,10 @@ export async function updateAccountIssueAction(accountId: string, issueType: str
     throw new Error("Account not found.");
   }
 
+  if (user.role !== "SUPER_ADMIN" && (!user.companyId || account.companyId !== user.companyId)) {
+    throw new Error("UNAUTHORIZED: Cross-tenant account access denied.");
+  }
+
   const isITOrAdmin = ["IT_DEPARTMENT", "SUPER_ADMIN"].includes(user.role);
   if (!isITOrAdmin && account.createdById !== user.id) {
     throw new Error("UNAUTHORIZED: You can only update issue options for your own accounts.");
@@ -1006,6 +1026,10 @@ export async function updateAccountCommentAction(accountId: string, comment: str
     throw new Error("Account not found.");
   }
 
+  if (user.role !== "SUPER_ADMIN" && (!user.companyId || account.companyId !== user.companyId)) {
+    throw new Error("UNAUTHORIZED: Cross-tenant account access denied.");
+  }
+
   if (user.role === "SALES_ASSOCIATE" && account.createdById !== user.id) {
     throw new Error("UNAUTHORIZED: You can only update comments on your own accounts.");
   }
@@ -1052,6 +1076,10 @@ export async function updateAccountITNotesAction(accountId: string, itNotes: str
 
   if (!account) {
     throw new Error("Account not found.");
+  }
+
+  if (user.role !== "SUPER_ADMIN" && (!user.companyId || account.companyId !== user.companyId)) {
+    throw new Error("UNAUTHORIZED: Cross-tenant account access denied.");
   }
 
   // Multi-tenant check
@@ -1105,6 +1133,10 @@ export async function updateAccount2FACodeAction(accountId: string, twoFactorCod
 
   if (!account) {
     throw new Error("Account not found.");
+  }
+
+  if (user.role !== "SUPER_ADMIN" && (!user.companyId || account.companyId !== user.companyId)) {
+    throw new Error("UNAUTHORIZED: Cross-tenant account access denied.");
   }
 
   // Multi-tenant check
@@ -1181,6 +1213,19 @@ export async function calculateAccountHealthScore(account: {
  */
 export async function getAccountHistoryAction(accountId: string) {
   const user = await enforceAuth();
+
+  const account = await db.account.findUnique({
+    where: { id: accountId },
+    select: { id: true, companyId: true, createdById: true }
+  });
+
+  if (!account) {
+    return { success: false, error: "Account not found.", history: [] };
+  }
+
+  if (user.role !== "SUPER_ADMIN" && (!user.companyId || account.companyId !== user.companyId)) {
+    return { success: false, error: "Forbidden: Cross-tenant access denied.", history: [] };
+  }
 
   const history = await db.accounthistory.findMany({
     where: { accountId },

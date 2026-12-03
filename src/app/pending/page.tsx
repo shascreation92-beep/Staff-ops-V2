@@ -131,9 +131,9 @@ export default function PendingPage() {
         alignItems: "center",
         textAlign: "center",
         gap: "1.5rem",
-        border: "1px solid var(--border-dim)",
+        border: "1px solid var(--border-gold)",
         boxShadow: "var(--shadow-premium)",
-        background: "#FFFFFF"
+        background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)"
       }}>
         {error && (
           <div style={{

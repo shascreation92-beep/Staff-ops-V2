@@ -2,26 +2,27 @@ import { NextResponse } from "next/server";
 import { getServerAuthSession } from "@/lib/auth-helpers";
 
 export async function GET(req: Request) {
-  const { searchParams } = new URL(req.url);
-  const pass = searchParams.get("pass") || req.headers.get("x-agent-password");
+  try {
+    const { searchParams } = new URL(req.url);
+    const pass = searchParams.get("pass") || req.headers.get("x-agent-password");
 
-  const expectedPass = process.env.STAFFOPS_AGENT_PASSWORD || process.env.STAFFOPS_SECRET_TOKEN || "Mango@9090";
+    const expectedPass = process.env.STAFFOPS_AGENT_PASSWORD || process.env.STAFFOPS_SECRET_TOKEN || "Mango@9090";
 
-  let isAuthorized = false;
-  if (pass && pass === expectedPass) {
-    isAuthorized = true;
-  } else {
-    const session = await getServerAuthSession();
-    if (session?.user && ["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT", "TEAM_LEAD"].includes(session.user.role)) {
+    let isAuthorized = false;
+    if (pass && pass === expectedPass) {
       isAuthorized = true;
+    } else {
+      const session = await getServerAuthSession();
+      if (session?.user && ["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT", "TEAM_LEAD"].includes(session.user.role)) {
+        isAuthorized = true;
+      }
     }
-  }
 
-  if (!isAuthorized) {
-    return NextResponse.json({ error: "Invalid security credentials. Access denied." }, { status: 401 });
-  }
+    if (!isAuthorized) {
+      return NextResponse.json({ error: "Invalid security credentials. Access denied." }, { status: 401 });
+    }
 
-  const commandText = `=========================================================================
+    const commandText = `=========================================================================
   STAFFOPS WORKSTATION AGENT V-2.4 1-CLICK POWERSHELL INSTALLATION
 =========================================================================
 
@@ -39,12 +40,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager
 =========================================================================
 `;
 
-  return new NextResponse(commandText, {
-    status: 200,
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Content-Disposition": 'attachment; filename="Install-StaffOps-Command.txt"',
-      "Cache-Control": "no-store, max-age=0"
-    }
-  });
+    return new NextResponse(commandText, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Content-Disposition": 'attachment; filename="Install-StaffOps-Command.txt"',
+        "Cache-Control": "no-store, max-age=0"
+      }
+    });
+  } catch (err) {
+    console.error("API /api/download-agent-txt error:", err);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+  }
 }

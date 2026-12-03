@@ -5,6 +5,8 @@
   /* Deep Cyber Night Theme Colors */
   --bg-primary: #0B0916;
   --bg-secondary: #141226;
+  --background-secondary: #141226;
+  --bg-input: rgba(255, 255, 255, 0.05);
   --card-bg: rgba(20, 18, 38, 0.75);
   --glass-bg: rgba(255, 255, 255, 0.04);
   --glass-bg-hover: rgba(255, 255, 255, 0.08);
@@ -1195,7 +1197,7 @@ select, option {
 }
 
 .glass-pill {
-  background: #FFFFFF;
+  background: rgba(20, 18, 38, 0.85);
   color: var(--text-secondary);
   border: 1px solid var(--border-dim);
   border-radius: 6px;

@@ -364,13 +364,13 @@ export function AnnouncementProvider({ children }: { children: React.ReactNode }
           >
             <div
               style={{
-                background: "#FFFFFF",
+                background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
                 border: "2px solid #EF4444",
                 borderRadius: "12px",
                 padding: "2rem",
                 width: "450px",
                 maxWidth: "90%",
-                boxShadow: "0 20px 40px rgba(0,0,0,0.15)",
+                boxShadow: "0 20px 40px rgba(0,0,0,0.55)",
                 display: "flex",
                 flexDirection: "column",
                 gap: "1rem",
@@ -436,13 +436,13 @@ export function AnnouncementProvider({ children }: { children: React.ReactNode }
           >
             <div
               style={{
-                background: "#FFFFFF",
-                border: "1px solid var(--border-dim)",
+                background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
+                border: "1px solid rgba(255, 255, 255, 0.12)",
                 borderRadius: "12px",
                 padding: "2rem",
                 width: "500px",
                 maxWidth: "90%",
-                boxShadow: "0 20px 40px rgba(0,0,0,0.15)",
+                boxShadow: "0 20px 40px rgba(0,0,0,0.55)",
                 display: "flex",
                 flexDirection: "column",
                 gap: "1.25rem",

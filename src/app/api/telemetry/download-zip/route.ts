@@ -12,18 +12,26 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "Unauthorized access. Please sign in." }, { status: 401 });
     }
     const currentUser = session.user;
+    const isAdminOrIT = ["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT"].includes(currentUser.role);
     const { searchParams } = new URL(req.url);
+    const uploadsRoot = path.resolve(process.cwd(), "public", "uploads");
 
     const isAllStaff7Days = searchParams.get("allStaff7Days") === "true";
 
     if (isAllStaff7Days) {
+      if (!isAdminOrIT) {
+        return NextResponse.json({ error: "Forbidden: Admin or IT role required." }, { status: 403 });
+      }
+      if (currentUser.role !== "SUPER_ADMIN" && !currentUser.companyId) {
+        return NextResponse.json({ error: "Forbidden: Company context missing." }, { status: 403 });
+      }
+
       const sevenDaysAgo = new Date();
       sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
 
-      let companyUserFilter: any = {};
-      if (currentUser.role !== "SUPER_ADMIN" && currentUser.companyId) {
-        companyUserFilter = { user: { companyId: currentUser.companyId } };
-      }
+      const companyUserFilter: any = currentUser.role !== "SUPER_ADMIN"
+        ? { user: { companyId: currentUser.companyId } }
+        : {};
 
       const snapshots = await db.screensnapshot.findMany({
         where: {
@@ -48,7 +56,8 @@ export async function GET(req: NextRequest) {
       for (const snap of snapshots) {
         if (snap.imageUrl) {
           const relativeUrl = snap.imageUrl.startsWith("/") ? snap.imageUrl.slice(1) : snap.imageUrl;
-          const filePath = path.join(process.cwd(), "public", relativeUrl);
+          const filePath = path.resolve(process.cwd(), "public", relativeUrl);
+          if (!filePath.startsWith(uploadsRoot + path.sep)) continue;
 
           if (fs.existsSync(filePath)) {
             const fileData = fs.readFileSync(filePath);
@@ -96,7 +105,11 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "User not found." }, { status: 404 });
     }
 
-    if (currentUser.role !== "SUPER_ADMIN" && targetUser.companyId !== currentUser.companyId) {
+    if (!isAdminOrIT && userId !== currentUser.id) {
+      return NextResponse.json({ error: "Forbidden: You can only download your own snapshots." }, { status: 403 });
+    }
+
+    if (currentUser.role !== "SUPER_ADMIN" && (!currentUser.companyId || targetUser.companyId !== currentUser.companyId)) {
       return NextResponse.json({ error: "Unauthorized access to user snapshots." }, { status: 403 });
     }
 
@@ -132,7 +145,8 @@ export async function GET(req: NextRequest) {
     for (const snap of snapshots) {
       if (snap.imageUrl) {
         const relativeUrl = snap.imageUrl.startsWith("/") ? snap.imageUrl.slice(1) : snap.imageUrl;
-        const filePath = path.join(process.cwd(), "public", relativeUrl);
+        const filePath = path.resolve(process.cwd(), "public", relativeUrl);
+        if (!filePath.startsWith(uploadsRoot + path.sep)) continue;
 
         if (fs.existsSync(filePath)) {
           const fileData = fs.readFileSync(filePath);

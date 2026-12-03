@@ -160,6 +160,15 @@ export async function updateFeedbackStatusAction(data: {
     return { success: false, error: "Missing required arguments." };
   }
 
+  const existing = await db.feedback.findUnique({
+    where: { id: data.feedbackId },
+    select: { id: true, companyId: true }
+  });
+  if (!existing) return { success: false, error: "Feedback not found." };
+  if (admin.role !== "SUPER_ADMIN" && (!admin.companyId || existing.companyId !== admin.companyId)) {
+    return { success: false, error: "Forbidden: Cross-tenant access denied." };
+  }
+
   const updated = await db.feedback.update({
     where: { id: data.feedbackId },
     data: {
@@ -195,8 +204,17 @@ export async function updateFeedbackStatusAction(data: {
  * 5. Delete Feedback Record
  */
 export async function deleteFeedbackAction(feedbackId: string) {
-  await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER"]);
+  const admin = await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER"]);
   if (!feedbackId) return { success: false, error: "Feedback ID required." };
+
+  const existing = await db.feedback.findUnique({
+    where: { id: feedbackId },
+    select: { id: true, companyId: true }
+  });
+  if (!existing) return { success: false, error: "Feedback not found." };
+  if (admin.role !== "SUPER_ADMIN" && (!admin.companyId || existing.companyId !== admin.companyId)) {
+    return { success: false, error: "Forbidden: Cross-tenant access denied." };
+  }
 
   await db.feedback.delete({
     where: { id: feedbackId }

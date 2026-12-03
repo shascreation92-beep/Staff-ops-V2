@@ -6,7 +6,7 @@ import { db } from "./db";
 
 // Get server session helper
 export async function getServerAuthSession() {
-  if (process.env.MOCK_USER_ROLE) {
+  if (process.env.NODE_ENV === "development" && process.env.MOCK_USER_ROLE) {
     return {
       user: {
         id: process.env.MOCK_USER_ID,
@@ -28,29 +28,17 @@ export async function enforceAuth(allowedRoles?: user_role[]) {
     redirect("/auth/signin");
   }
 
-  // Enforce account approval check
-  if (session.user.status === "PENDING") {
-    redirect("/pending");
-  }
-
-  if (session.user.status === "BLOCKED" || session.user.status === "REJECTED") {
-    redirect(`/auth/signin?error=Callback`);
-  }
-
-  // Enforce role-based access control (RBAC) - Super Admin bypasses role restrictions
-  if (allowedRoles && session.user.role !== "SUPER_ADMIN" && !allowedRoles.includes(session.user.role)) {
-    redirect("/");
-  }
-
-  // Fetch dynamic fields from DB (including image and team lead details)
+  // Fetch dynamic fields from DB (including role, status, isArchived, image and team lead details)
   let teamLeadName: string | null = null;
   let image: string | null = null;
+  let dbUser: any = null;
   try {
-    const dbUser = await db.user.findUnique({
+    dbUser = await db.user.findUnique({
       where: { id: session.user.id },
       select: {
         role: true,
         status: true,
+        isArchived: true,
         companyId: true,
         image: true,
         bio: true,
@@ -59,23 +47,45 @@ export async function enforceAuth(allowedRoles?: user_role[]) {
         }
       }
     });
-    if (dbUser) {
-      image = dbUser.image;
-      if (dbUser.user) {
-        teamLeadName = dbUser.user.name;
-      }
-      return {
-        ...session.user,
-        role: dbUser.role,
-        status: dbUser.status,
-        companyId: dbUser.companyId,
-        image,
-        bio: dbUser.bio || null,
-        teamLeadName
-      };
-    }
   } catch (err) {
     console.error("Failed to fetch dynamic user database values in enforceAuth:", err);
+  }
+
+  if (dbUser?.isArchived) {
+    redirect(`/auth/signin?error=Callback`);
+  }
+
+  const effectiveRole: user_role = dbUser?.role || session.user.role;
+  const effectiveStatus: user_status = dbUser?.status || session.user.status;
+
+  // Enforce account approval check against live DB status
+  if (effectiveStatus === "PENDING") {
+    redirect("/pending");
+  }
+
+  if (effectiveStatus === "BLOCKED" || effectiveStatus === "REJECTED") {
+    redirect(`/auth/signin?error=Callback`);
+  }
+
+  // Enforce role-based access control (RBAC) - Super Admin bypasses role restrictions
+  if (allowedRoles && effectiveRole !== "SUPER_ADMIN" && !allowedRoles.includes(effectiveRole)) {
+    redirect("/");
+  }
+
+  if (dbUser) {
+    image = dbUser.image;
+    if (dbUser.user) {
+      teamLeadName = dbUser.user.name;
+    }
+    return {
+      ...session.user,
+      role: dbUser.role,
+      status: dbUser.status,
+      companyId: dbUser.companyId,
+      image,
+      bio: dbUser.bio || null,
+      teamLeadName
+    };
   }
 
   return {
@@ -92,11 +102,8 @@ export function getCompanyFilter(user: { role: user_role; companyId?: string | n
     // Super Admins bypass multi-tenant isolation
     return {};
   }
-  
+
   if (!user.companyId) {
-    if (user.role === "IT_DEPARTMENT" || user.role === "COMPANY_OWNER") {
-      return {};
-    }
     return { companyId: "unassigned" };
   }
 

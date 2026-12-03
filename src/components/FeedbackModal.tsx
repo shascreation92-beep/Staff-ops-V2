@@ -104,12 +104,13 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
       padding: "1rem"
     }}>
       <div className="glass-panel" style={{
-        background: "#FFFFFF",
+        background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
+        border: "1px solid rgba(255, 255, 255, 0.12)",
         width: "100%",
         maxWidth: "520px",
         padding: "1.75rem",
         borderRadius: "12px",
-        boxShadow: "0 20px 40px rgba(0,0,0,0.15)",
+        boxShadow: "0 20px 40px rgba(0,0,0,0.5)",
         display: "flex",
         flexDirection: "column",
         gap: "1.25rem",
@@ -119,14 +120,14 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <Sparkles size={20} style={{ color: "#0077B6" }} />
-            <h3 style={{ margin: 0, fontSize: "1.15rem", fontWeight: 800, color: "#03045E" }}>
-              SUBMIT FEEDBACK & IDEAS
+            <Sparkles size={20} style={{ color: "var(--gold-primary)" }} />
+            <h3 style={{ margin: 0, fontSize: "1.15rem", fontWeight: 800, color: "var(--text-primary)" }}>
+              SUBMIT FEEDBACK &amp; IDEAS
             </h3>
           </div>
           <button
             onClick={onClose}
-            style={{ background: "none", border: "none", cursor: "pointer", color: "#6B7280" }}
+            style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)" }}
           >
             <X size={20} />
           </button>
@@ -139,7 +140,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           {/* Category Selector */}
           <div>
-            <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "#03045E", display: "block", marginBottom: "0.4rem" }}>
+            <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--text-secondary)", display: "block", marginBottom: "0.4rem" }}>
               Category
             </label>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.5rem" }}>
@@ -159,9 +160,9 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
                     fontSize: "0.78rem",
                     fontWeight: 700,
                     cursor: "pointer",
-                    border: category === cat.id ? "1.5px solid #0077B6" : "1px solid #E5E7EB",
-                    background: category === cat.id ? "rgba(0, 119, 182, 0.08)" : "#F9FAFB",
-                    color: category === cat.id ? "#0077B6" : "#4B5563"
+                    border: category === cat.id ? "1.5px solid var(--gold-primary)" : "1px solid rgba(255, 255, 255, 0.12)",
+                    background: category === cat.id ? "rgba(56, 189, 248, 0.14)" : "rgba(255, 255, 255, 0.04)",
+                    color: category === cat.id ? "var(--gold-primary)" : "var(--text-secondary)"
                   }}
                 >
                   {cat.label}
@@ -172,7 +173,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
 
           {/* Interactive Star Rating */}
           <div>
-            <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "#03045E", display: "block", marginBottom: "0.3rem" }}>
+            <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--text-secondary)", display: "block", marginBottom: "0.3rem" }}>
               Platform Experience Rating
             </label>
             <div style={{ display: "flex", gap: "0.4rem", alignItems: "center" }}>
@@ -188,7 +189,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
                   <Star
                     size={24}
                     style={{
-                      color: (hoverRating || rating) >= star ? "#F59E0B" : "#D1D5DB",
+                      color: (hoverRating || rating) >= star ? "#F59E0B" : "#475569",
                       fill: (hoverRating || rating) >= star ? "#F59E0B" : "none"
                     }}
                   />
@@ -202,7 +203,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
 
           {/* Subject */}
           <div>
-            <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "#03045E", display: "block", marginBottom: "0.2rem" }}>
+            <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--text-secondary)", display: "block", marginBottom: "0.2rem" }}>
               Title / Subject *
             </label>
             <input
@@ -215,15 +216,18 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
                 width: "100%",
                 padding: "0.5rem 0.75rem",
                 borderRadius: "6px",
-                border: "1px solid #D1D5DB",
-                fontSize: "0.82rem"
+                border: "1px solid rgba(255, 255, 255, 0.15)",
+                background: "rgba(255, 255, 255, 0.05)",
+                color: "var(--text-primary)",
+                fontSize: "0.82rem",
+                outline: "none"
               }}
             />
           </div>
 
           {/* Message Textarea */}
           <div>
-            <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "#03045E", display: "block", marginBottom: "0.2rem" }}>
+            <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--text-secondary)", display: "block", marginBottom: "0.2rem" }}>
               Detailed Description *
             </label>
             <textarea
@@ -236,16 +240,19 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
                 width: "100%",
                 padding: "0.5rem 0.75rem",
                 borderRadius: "6px",
-                border: "1px solid #D1D5DB",
+                border: "1px solid rgba(255, 255, 255, 0.15)",
+                background: "rgba(255, 255, 255, 0.05)",
+                color: "var(--text-primary)",
                 fontSize: "0.82rem",
-                resize: "vertical"
+                resize: "vertical",
+                outline: "none"
               }}
             />
           </div>
 
           {/* Optional Attachment Upload */}
           <div>
-            <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "#03045E", display: "block", marginBottom: "0.2rem" }}>
+            <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--text-secondary)", display: "block", marginBottom: "0.2rem" }}>
               Attach Screenshot (Optional)
             </label>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>

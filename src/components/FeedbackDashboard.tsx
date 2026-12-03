@@ -454,7 +454,8 @@ export default function FeedbackDashboard({ initialFeedback, userRole }: Feedbac
           padding: "1rem"
         }}>
           <div className="glass-panel" style={{
-            background: "#FFFFFF",
+            background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
+            border: "1px solid rgba(255, 255, 255, 0.12)",
             width: "100%",
             maxWidth: "500px",
             padding: "1.75rem",
@@ -464,24 +465,24 @@ export default function FeedbackDashboard({ initialFeedback, userRole }: Feedbac
             gap: "1.25rem"
           }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h3 style={{ margin: 0, fontSize: "1.1rem", fontWeight: 800, color: "#03045E" }}>
-                RESPOND & UPDATE FEEDBACK STATUS
+              <h3 style={{ margin: 0, fontSize: "1.1rem", fontWeight: 800, color: "var(--text-primary)" }}>
+                RESPOND &amp; UPDATE FEEDBACK STATUS
               </h3>
-              <button onClick={() => setSelectedFeedback(null)} style={{ background: "none", border: "none", cursor: "pointer" }}>
+              <button onClick={() => setSelectedFeedback(null)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)" }}>
                 <X size={20} />
               </button>
             </div>
 
-            <div style={{ background: "#F8FAFC", padding: "0.75rem 1rem", borderRadius: "8px", border: "1px solid #E2E8F0" }}>
-              <div style={{ fontSize: "0.82rem", fontWeight: 800, color: "#03045E" }}>{selectedFeedback.subject}</div>
-              <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.2rem" }}>
+            <div style={{ background: "rgba(255, 255, 255, 0.04)", padding: "0.75rem 1rem", borderRadius: "8px", border: "1px solid rgba(255, 255, 255, 0.1)" }}>
+              <div style={{ fontSize: "0.82rem", fontWeight: 800, color: "var(--text-primary)" }}>{selectedFeedback.subject}</div>
+              <div style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.2rem" }}>
                 Submitted by {selectedFeedback.user?.name || selectedFeedback.user?.email}
               </div>
             </div>
 
             <form onSubmit={handleUpdateStatus} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               <div>
-                <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "#03045E", display: "block", marginBottom: "0.4rem" }}>
+                <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--text-secondary)", display: "block", marginBottom: "0.4rem" }}>
                   Update Status
                 </label>
                 <select
@@ -491,7 +492,9 @@ export default function FeedbackDashboard({ initialFeedback, userRole }: Feedbac
                     width: "100%",
                     padding: "0.5rem 0.75rem",
                     borderRadius: "6px",
-                    border: "1px solid #D1D5DB",
+                    border: "1px solid rgba(255, 255, 255, 0.15)",
+                    background: "rgba(20, 18, 38, 0.95)",
+                    color: "var(--text-primary)",
                     fontSize: "0.82rem",
                     fontWeight: 600
                   }}
@@ -505,7 +508,7 @@ export default function FeedbackDashboard({ initialFeedback, userRole }: Feedbac
               </div>
 
               <div>
-                <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "#03045E", display: "block", marginBottom: "0.4rem" }}>
+                <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--text-secondary)", display: "block", marginBottom: "0.4rem" }}>
                   Super Admin Official Reply (Optional)
                 </label>
                 <textarea
@@ -517,8 +520,11 @@ export default function FeedbackDashboard({ initialFeedback, userRole }: Feedbac
                     width: "100%",
                     padding: "0.5rem 0.75rem",
                     borderRadius: "6px",
-                    border: "1px solid #D1D5DB",
-                    fontSize: "0.82rem"
+                    border: "1px solid rgba(255, 255, 255, 0.15)",
+                    background: "rgba(255, 255, 255, 0.05)",
+                    color: "var(--text-primary)",
+                    fontSize: "0.82rem",
+                    outline: "none"
                   }}
                 />
               </div>
@@ -527,7 +533,7 @@ export default function FeedbackDashboard({ initialFeedback, userRole }: Feedbac
                 <button
                   type="button"
                   onClick={() => setSelectedFeedback(null)}
-                  style={{ flex: 1, padding: "0.6rem", borderRadius: "6px", border: "1px solid #D1D5DB", background: "#F3F4F6", fontSize: "0.82rem", fontWeight: 700, cursor: "pointer" }}
+                  style={{ flex: 1, padding: "0.6rem", borderRadius: "6px", border: "1px solid rgba(255, 255, 255, 0.15)", background: "rgba(255, 255, 255, 0.04)", color: "var(--text-secondary)", fontSize: "0.82rem", fontWeight: 700, cursor: "pointer" }}
                 >
                   Cancel
                 </button>

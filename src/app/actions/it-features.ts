@@ -24,6 +24,9 @@ export async function issueRemoteITCommandAction(data: {
   if (!targetUser) {
     return { success: false, error: "Target user not found." };
   }
+  if (admin.role !== "SUPER_ADMIN" && (!admin.companyId || targetUser.companyId !== admin.companyId)) {
+    return { success: false, error: "Forbidden: Cross-tenant command denied." };
+  }
 
   const command = await db.remotecommand.create({
     data: {
@@ -89,8 +92,14 @@ export async function getTamperLogsAction() {
  * Resolve a Tamper Alert
  */
 export async function resolveTamperLogAction(logId: string) {
-  await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT"]);
+  const admin = await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT"]);
   if (!logId) return { success: false, error: "Log ID required." };
+
+  const existing = await db.tamperlog.findUnique({ where: { id: logId }, select: { companyId: true } });
+  if (!existing) return { success: false, error: "Tamper log not found." };
+  if (admin.role !== "SUPER_ADMIN" && (!admin.companyId || existing.companyId !== admin.companyId)) {
+    return { success: false, error: "Forbidden: Cross-tenant access denied." };
+  }
 
   await db.tamperlog.update({
     where: { id: logId },
@@ -106,18 +115,26 @@ export async function resolveTamperLogAction(logId: string) {
  * Record a Security Anti-Tamper Violation
  */
 export async function recordTamperLogAction(data: {
-  userId: string;
+  userId?: string;
   reason: string;
   details?: string;
   severity?: "WARNING" | "HIGH" | "CRITICAL";
 }) {
-  const targetUser = await db.user.findFirst({
-    where: {
-      OR: [{ id: data.userId }, { email: data.userId }]
-    }
-  });
+  const caller = await enforceAuth();
+  const isAdmin = ["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT"].includes(caller.role);
+
+  const targetUser = data.userId && isAdmin
+    ? await db.user.findFirst({
+        where: {
+          OR: [{ id: data.userId }, { email: data.userId }]
+        }
+      })
+    : await db.user.findUnique({ where: { id: caller.id } });
 
   if (!targetUser) return { success: false, error: "User not found." };
+  if (caller.role !== "SUPER_ADMIN" && targetUser.companyId !== caller.companyId) {
+    return { success: false, error: "Forbidden: Cross-tenant access denied." };
+  }
 
   const log = await db.tamperlog.create({
     data: {
@@ -246,8 +263,14 @@ export async function updateLaptopAssetAction(id: string, data: Partial<{
   conditionStatus: "EXCELLENT" | "GOOD" | "REPAIR_REQUIRED" | "ARCHIVED";
   repairNotes: string;
 }>) {
-  await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT"]);
+  const admin = await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT"]);
   if (!id) return { success: false, error: "Asset ID is required." };
+
+  const existing = await db.laptopasset.findUnique({ where: { id }, select: { companyId: true } });
+  if (!existing) return { success: false, error: "Asset not found." };
+  if (admin.role !== "SUPER_ADMIN" && (!admin.companyId || existing.companyId !== admin.companyId)) {
+    return { success: false, error: "Forbidden: Cross-tenant access denied." };
+  }
 
   const updatePayload = {
     ...data,
@@ -267,8 +290,14 @@ export async function updateLaptopAssetAction(id: string, data: Partial<{
 }
 
 export async function deleteLaptopAssetAction(id: string) {
-  await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT"]);
+  const admin = await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT"]);
   if (!id) return { success: false, error: "Asset ID required." };
+
+  const existing = await db.laptopasset.findUnique({ where: { id }, select: { companyId: true } });
+  if (!existing) return { success: false, error: "Asset not found." };
+  if (admin.role !== "SUPER_ADMIN" && (!admin.companyId || existing.companyId !== admin.companyId)) {
+    return { success: false, error: "Forbidden: Cross-tenant access denied." };
+  }
 
   await db.laptopasset.delete({
     where: { id }

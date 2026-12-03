@@ -80,7 +80,7 @@ export async function createLeaveRequestAction(data: {
       data: {
         id: crypto.randomUUID(),
         userId: user.id,
-        companyId: user.companyId,
+        companyId,
         teamLeadId: user.teamLeadId || null,
         leaveType: data.leaveType,
         startDate: start,
@@ -106,7 +106,7 @@ export async function createLeaveRequestAction(data: {
       });
     } else if (initialStatus === "PENDING_COMPANY") {
       await notifyCompanyOwners(
-        user.companyId,
+        companyId,
         "New Leave Request Awaiting Company Approval",
         `${user.name || "Team Lead"} requested ${leave.totalDays} day(s) of leave (${data.leaveType}).`
       );
@@ -152,7 +152,7 @@ export async function getLeaveRequestsAction() {
       // Pending requests for Team Lead (Associates under this Team Lead)
       pendingApprovals = await db.leaverequest.findMany({
         where: {
-          companyId: user.companyId,
+          companyId,
           teamLeadId: user.id,
           status: "PENDING_TL",
         },
@@ -167,7 +167,7 @@ export async function getLeaveRequestsAction() {
       // Pending requests for Company (Either approved by TL or submitted by TL directly)
       pendingApprovals = await db.leaverequest.findMany({
         where: {
-          companyId: user.companyId,
+          ...(companyId ? { companyId } : {}),
           status: "PENDING_COMPANY",
         },
         orderBy: { createdAt: "desc" },
@@ -180,7 +180,7 @@ export async function getLeaveRequestsAction() {
 
       // Entire company leave history for owner review
       allHistory = await db.leaverequest.findMany({
-        where: { companyId: user.companyId },
+        where: companyId ? { companyId } : {},
         orderBy: { createdAt: "desc" },
         include: {
           user: {
@@ -227,6 +227,14 @@ export async function updateLeaveRequestStatusAction(
       return { success: false, error: "Leave request not found." };
     }
 
+    if (user.role !== "SUPER_ADMIN" && (!user.companyId || leave.companyId !== user.companyId)) {
+      return { success: false, error: "Forbidden: Cross-tenant leave access denied." };
+    }
+
+    if (user.role === "TEAM_LEAD" && leave.teamLeadId !== user.id) {
+      return { success: false, error: "Forbidden: You can only review leave requests for your own team." };
+    }
+
     const applicantName = leave.user.name || "Employee";
 
     // Handle Team Lead Action
@@ -247,7 +255,7 @@ export async function updateLeaveRequestStatusAction(
 
         // Notify Company Owners for final step
         await notifyCompanyOwners(
-          user.companyId,
+          leave.companyId || user.companyId,
           "Leave Approved by TL - Final Approval Needed",
           `Team Lead ${user.name || "TL"} approved ${applicantName}'s leave (${leave.totalDays} days). Final approval required.`
         );

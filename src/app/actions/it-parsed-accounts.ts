@@ -119,7 +119,7 @@ export async function getITAgentsWithCountsAction() {
 
 // Dynamic ledger query (paginated to 50 ceiling)
 export async function getParsedAccountsLedgerAction(page: number = 1, filterAgentId?: string) {
-  const user = await enforceAuth();
+  const user = await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT"]);
   
   let targetCompanyId = user.companyId;
   if (!targetCompanyId && user.role === "SUPER_ADMIN") {
@@ -191,13 +191,13 @@ export async function exportAgentAccountsCSVAction(agentId: string) {
     // Compile CSV headers and rows
     const headers = "Series Number,Password,Name,Auto-Generated Date,Remarks\n";
     const rows = accounts
-      .map(
-        (acc) =>
-          `"${acc.seriesNumber.replace(/"/g, '""')}","${acc.password.replace(
-            /"/g,
-            '""'
-          )}","${acc.name.replace(/"/g, '""')}","${acc.createdAt.toISOString()}","${(acc.remarks || "").replace(/"/g, '""')}"`
-      )
+      .map((acc) => {
+        const plainPass = decryptCredential(acc.password) || acc.password;
+        return `"${acc.seriesNumber.replace(/"/g, '""')}","${plainPass.replace(
+          /"/g,
+          '""'
+        )}","${acc.name.replace(/"/g, '""')}","${acc.createdAt.toISOString()}","${(acc.remarks || "").replace(/"/g, '""')}"`;
+      })
       .join("\n");
 
     return { success: true, csvData: headers + rows };

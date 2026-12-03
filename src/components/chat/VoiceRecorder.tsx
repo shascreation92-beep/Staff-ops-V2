@@ -63,6 +63,12 @@ export function VoiceRecorder({ onSendVoiceNote, onCancel }: VoiceRecorderProps)
     }
   };
 
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, []);
+
   const togglePlayPlayback = () => {
     if (!audioRef.current && audioUrl) {
       audioRef.current = new Audio(audioUrl);

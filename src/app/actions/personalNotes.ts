@@ -552,6 +552,14 @@ export async function getNoteShareTargetsAction(noteId: string) {
   const user = await enforceAuth(["TEAM_LEAD", "SALES_ASSOCIATE", "IT_DEPARTMENT"]);
 
   try {
+    const ownerNote = await db.personalnote.findUnique({
+      where: { id: noteId },
+      select: { userId: true }
+    });
+    if (!ownerNote || ownerNote.userId !== user.id) {
+      throw new Error("Forbidden: You can only view share targets for your own notes.");
+    }
+
     const clones = await db.personalnote.findMany({
       where: { sharedFromNoteId: noteId },
       select: { userId: true, isGlobalPinned: true }
@@ -575,6 +583,10 @@ export async function castVoteAction(noteId: string, optionIndex: number) {
 
   if (!note) {
     throw new Error("Poll not found.");
+  }
+
+  if (note.userId !== user.id && !note.isGlobalPinned) {
+    throw new Error("Forbidden: You do not have access to this poll.");
   }
 
   if (note.timerExpiresAt && new Date() > new Date(note.timerExpiresAt)) {

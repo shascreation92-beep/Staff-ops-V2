@@ -27,14 +27,20 @@ export async function GET() {
     const vintedCostRule = rules.find(r => r.key === "vinted_verification_cost");
     const fallbackCostRule = rules.find(r => r.key === "verification_cost");
 
-    const facebookCost = facebookCostRule 
-      ? (parseFloat(facebookCostRule.value) || 300) 
-      : fallbackCostRule 
-        ? (parseFloat(fallbackCostRule.value) || 300) 
+    const parseCost = (val: string | undefined) => {
+      if (val === undefined) return 300;
+      const num = parseFloat(val);
+      return Number.isNaN(num) ? 300 : num;
+    };
+
+    const facebookCost = facebookCostRule
+      ? parseCost(facebookCostRule.value)
+      : fallbackCostRule
+        ? parseCost(fallbackCostRule.value)
         : 300;
 
-    const vintedCost = vintedCostRule 
-      ? (parseFloat(vintedCostRule.value) || 300) 
+    const vintedCost = vintedCostRule
+      ? parseCost(vintedCostRule.value)
       : 300;
 
     return NextResponse.json({ facebookCost, vintedCost });
