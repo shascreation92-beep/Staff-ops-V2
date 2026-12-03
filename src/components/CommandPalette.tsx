@@ -37,7 +37,6 @@ const COMMANDS: CommandItem[] = [
   { id: "it-management", title: "Hardware Assets & VPNs", category: "Infrastructure", path: "/it-management", icon: Database },
   { id: "it-parser", title: "Account Auto-Parser", category: "Infrastructure", path: "/it-parsed-accounts", icon: Sparkles },
   { id: "accounts", title: "Master Accounts Pool", category: "Intelligence", path: "/accounts", icon: Database },
-  { id: "uk-trends", title: "UK Market Trends & Pricing", category: "Intelligence", path: "/uk-trends", icon: TrendingUp },
   { id: "special-requests", title: "Sales Associate Requests", category: "Intelligence", path: "/special-requests", icon: FileText },
   { id: "chat-space", title: "Real-Time Chat Space", category: "Tools", path: "/chat-space", icon: MessageSquare },
   { id: "personal-notes", title: "Personal Notes & Scratchpad", category: "Tools", path: "/personal-notes", icon: FileText },

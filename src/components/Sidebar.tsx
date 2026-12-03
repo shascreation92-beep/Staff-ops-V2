@@ -458,8 +458,7 @@ export default function Sidebar({ user, isOpen, setIsOpen }: SidebarProps) {
       items: [
         { id: "dashboard", label: "Dashboard", path: "/", icon: LayoutDashboard, roles: ["SUPER_ADMIN", "COMPANY_OWNER", "TEAM_LEAD", "SALES_ASSOCIATE", "IT_DEPARTMENT"] },
         { id: "team-live-roster", label: "Team Live Roster", path: "/team-live-roster", icon: Users, roles: ["SUPER_ADMIN", "COMPANY_OWNER", "TEAM_LEAD"] },
-        { id: "team-performance-stats", label: "Team Stats", path: "/team-performance-stats", icon: TrendingUp, roles: ["TEAM_LEAD", "SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT"] },
-        { id: "uk-market-trends", label: "UK Market Trends", path: "/uk-market-trends", icon: TrendingUp, roles: ["SUPER_ADMIN", "COMPANY_OWNER", "TEAM_LEAD", "SALES_ASSOCIATE"] }
+        { id: "team-performance-stats", label: "Team Stats", path: "/team-performance-stats", icon: TrendingUp, roles: ["TEAM_LEAD", "SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT"] }
       ]
     },
     {

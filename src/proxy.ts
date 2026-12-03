@@ -70,7 +70,6 @@ export const config = {
     "/team-leads/:path*",
     "/team-live-roster/:path*",
     "/team-performance-stats/:path*",
-    "/uk-market-trends/:path*",
     "/user-directory/:path*"
   ],
 };
