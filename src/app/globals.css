@@ -1526,20 +1526,28 @@ textarea::placeholder {
 }
 
 .col-platform {
-  width: 110px !important;
-  max-width: 125px !important;
+  width: 115px !important;
+  max-width: 130px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
   text-align: left !important;
 }
 
 .col-serial {
-  width: 100px !important;
-  max-width: 120px !important;
+  min-width: 150px !important;
+  width: 180px !important;
+  max-width: 210px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
   text-align: left !important;
 }
 
 .col-id-name {
-  width: 140px !important;
-  max-width: 170px !important;
+  min-width: 140px !important;
+  width: 160px !important;
+  max-width: 190px !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
@@ -1549,18 +1557,24 @@ textarea::placeholder {
 .col-ads {
   width: 90px !important;
   max-width: 105px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
   text-align: center !important;
 }
 
 .col-verified {
   width: 90px !important;
   max-width: 105px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
   text-align: center !important;
 }
 
 .col-time {
   width: 135px !important;
   max-width: 150px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
   text-align: center !important;
 }
 

@@ -1186,8 +1186,8 @@ export default function AccountsList({
                         </span>
                       </td>
                       <td className="col-serial" style={{ fontFamily: "var(--font-mono)", fontSize: "0.8rem", color: "var(--text-primary)", fontWeight: 500 }}>
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.3rem" }}>
-                          <span>{acc.serialCode}</span>
+                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.3rem", minWidth: 0, overflow: "hidden" }}>
+                          <span title={acc.serialCode} style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 }}>{acc.serialCode}</span>
                           {(isTeamLead || isCompanyOwner || isSuperAdmin) && (
                             <button
                               type="button"
@@ -1205,6 +1205,7 @@ export default function AccountsList({
                                 borderRadius: "4px",
                                 display: "inline-flex",
                                 alignItems: "center",
+                                flexShrink: 0,
                                 opacity: 0.4,
                                 transition: "all 0.15s ease"
                               }}
