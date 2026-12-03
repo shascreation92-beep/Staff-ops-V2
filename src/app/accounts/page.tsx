@@ -10,45 +10,42 @@ export default async function AccountsPage() {
   const user = await enforceAuth();
   const companyFilter = getCompanyFilter(user);
 
-  let companyName = null;
-  if (user.companyId) {
-    const company = await db.company.findUnique({
-      where: { id: user.companyId },
-      select: { name: true }
-    });
-    companyName = company?.name;
-  }
-
   // Fetch accounts scoped to company (or personal if Team Lead / Sales Associate)
   const accountsFilter = (user.role === "TEAM_LEAD" || user.role === "SALES_ASSOCIATE")
     ? { createdById: user.id, isArchived: false }
     : { ...companyFilter, isArchived: false };
 
-  const accounts = await db.account.findMany({
-    where: accountsFilter,
-    include: {
-      platform: true,
-      company: {
-        select: { name: true }
+  const [company, accounts, initialPlatforms] = await Promise.all([
+    user.companyId
+      ? db.company.findUnique({ where: { id: user.companyId }, select: { name: true } })
+      : Promise.resolve(null),
+    db.account.findMany({
+      where: accountsFilter,
+      include: {
+        platform: true,
+        company: {
+          select: { name: true }
+        },
+        user_account_createdByIdTouser: {
+          select: { name: true, email: true, role: true }
+        },
+        user_account_updatedByIdTouser: {
+          select: { name: true, email: true }
+        }
       },
-      user_account_createdByIdTouser: {
-        select: { name: true, email: true, role: true }
-      },
-      user_account_updatedByIdTouser: {
-        select: { name: true, email: true }
+      orderBy: {
+        createdAt: "desc"
       }
-    },
-    orderBy: {
-      createdAt: "desc"
-    }
-  });
+    }),
+    db.platform.findMany({
+      where: {
+        isArchived: false
+      }
+    })
+  ]);
 
-  // Fetch platforms (auto-seed standard platforms if empty)
-  let platforms = await db.platform.findMany({
-    where: {
-      isArchived: false
-    }
-  });
+  const companyName = company?.name ?? null;
+  let platforms = initialPlatforms;
 
   if (platforms.length === 0) {
     const defaultPlatformNames = [

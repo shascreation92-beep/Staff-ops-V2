@@ -87,15 +87,16 @@ export default function TeamLiveRosterList({ initialAccounts, user, activeAssoci
     setCurrentPage(1);
   }, [searchTerm, selectedPlatform, selectedStatus, selectedAssociate]);
 
-  // Real-time synchronization polling every 5 seconds
+  // Real-time synchronization polling every 20 seconds when tab is visible
   useEffect(() => {
     const interval = setInterval(() => {
+      if (document.hidden) return;
       setIsSyncing(true);
       startTransition(() => {
         router.refresh();
       });
       setTimeout(() => setIsSyncing(false), 800);
-    }, 5000);
+    }, 20000);
     return () => clearInterval(interval);
   }, [router]);
 

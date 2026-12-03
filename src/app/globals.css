@@ -106,13 +106,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* GPU Hardware Acceleration for Ultra-Smooth 144Hz Rendering */
-button, input, select, textarea, .card, .glass-card, .login-card-container {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  perspective: 1000px;
-}
-
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -182,8 +175,8 @@ button, input, select, textarea, .card, .glass-card, .login-card-container {
 
 .glass-panel {
   background: var(--card-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-gold);
   border-radius: var(--border-radius-md);
   box-shadow: var(--shadow-premium), var(--shadow-gold-glow);

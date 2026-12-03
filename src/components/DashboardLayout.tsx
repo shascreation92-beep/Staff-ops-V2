@@ -79,10 +79,11 @@ export default function DashboardLayout({ children, user }: DashboardLayoutProps
     };
   }, []);
 
-  // Web Browser presence heartbeat (pings every 30 seconds)
+  // Web Browser presence heartbeat (pings every 30 seconds when tab is visible)
   useEffect(() => {
     webHeartbeatAction().catch(() => {});
     const interval = setInterval(() => {
+      if (document.hidden) return;
       webHeartbeatAction().catch(() => {});
     }, 30000);
     return () => clearInterval(interval);
