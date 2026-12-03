@@ -1235,10 +1235,10 @@ function NoteCard({ note, userRole, currentUserId, onDelete, onShare, onClone, o
                   right: 0,
                   marginTop: "0.5rem",
                   padding: "0.75rem",
-                  background: "#FFFFFF",
-                  border: "1px solid var(--border-dim)",
+                  background: "var(--bg-secondary)",
+                  border: "1px solid var(--border-gold)",
                   borderRadius: "8px",
-                  boxShadow: "0 10px 25px rgba(0, 0, 0, 0.1)",
+                  boxShadow: "0 10px 25px rgba(0, 0, 0, 0.45)",
                   zIndex: 100,
                   width: "200px",
                   display: "flex",
@@ -1256,8 +1256,8 @@ function NoteCard({ note, userRole, currentUserId, onDelete, onShare, onClone, o
                     style={{
                       fontSize: "0.78rem",
                       padding: "0.35rem 0.5rem",
-                      background: "rgba(0, 0, 0, 0.02)",
-                      border: "1px solid var(--border-dim)",
+                      background: "rgba(255, 255, 255, 0.05)",
+                      border: "1px solid rgba(255, 255, 255, 0.15)",
                       borderRadius: "4px",
                       color: "var(--text-primary)",
                       outline: "none"
@@ -2124,7 +2124,7 @@ function NoteCard({ note, userRole, currentUserId, onDelete, onShare, onClone, o
                               padding: "0.25rem",
                               borderRadius: "4px",
                               border: "1px solid var(--border-dim)",
-                              background: "#FFFFFF",
+                              background: "var(--bg-secondary)",
                               color: "var(--text-primary)",
                               outline: "none"
                             }}
@@ -2598,7 +2598,7 @@ export function FullscreenModal({ note, userRole, onClose, onSave }: FullscreenM
                     padding: "0.25rem 0.5rem",
                     borderRadius: "4px",
                     border: "1px solid var(--border-dim)",
-                    background: "#FFFFFF",
+                    background: "var(--bg-secondary)",
                     color: "var(--text-primary)",
                     outline: "none",
                     cursor: "pointer"

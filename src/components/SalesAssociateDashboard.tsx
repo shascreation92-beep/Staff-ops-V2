@@ -55,6 +55,7 @@ export default function SalesAssociateDashboard({ initialStats, userName, teamLe
 
   useEffect(() => {
     const pollInterval = setInterval(async () => {
+      if (document.hidden) return;
       try {
         setIsSyncing(true);
         const res = await fetch("/api/dashboard/stats");
@@ -68,7 +69,7 @@ export default function SalesAssociateDashboard({ initialStats, userName, teamLe
         // Add a slight delay to the syncing state to make it look smooth
         setTimeout(() => setIsSyncing(false), 800);
       }
-    }, 5000); // sync every 5 seconds
+    }, 15000); // sync every 15 seconds when tab is visible
 
     return () => clearInterval(pollInterval);
   }, []);

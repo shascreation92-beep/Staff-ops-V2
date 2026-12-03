@@ -89,7 +89,7 @@ export default function TeamWiseBreakdown({
     <>
       <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", marginBottom: "3rem" }}>
         {sortedTeamLeads.length === 0 ? (
-          <div className="glass-panel" style={{ padding: "2rem", textAlign: "center", color: "var(--text-muted)", fontSize: "0.85rem", background: "#FFFFFF", border: "1px solid var(--border-dim)" }}>
+          <div className="glass-panel" style={{ padding: "2rem", textAlign: "center", color: "var(--text-muted)", fontSize: "0.85rem", background: "var(--card-bg)", border: "1px solid var(--border-dim)" }}>
             No active Team Leads registered in the system.
           </div>
         ) : (

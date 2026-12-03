@@ -1806,13 +1806,13 @@ export default function Sidebar({ user, isOpen, setIsOpen }: SidebarProps) {
             maxWidth: "440px",
             width: "100%",
             padding: "1.75rem",
-            background: "#FFFFFF",
-            border: "1px solid var(--border-dim)",
+            background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
+            border: "1px solid rgba(255, 255, 255, 0.12)",
             borderRadius: "16px",
             display: "flex",
             flexDirection: "column",
             gap: "1rem",
-            boxShadow: "0 20px 40px rgba(0, 119, 182, 0.15)",
+            boxShadow: "0 20px 40px rgba(0, 0, 0, 0.55)",
             boxSizing: "border-box"
           }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -1846,7 +1846,8 @@ export default function Sidebar({ user, isOpen, setIsOpen }: SidebarProps) {
                 outline: "none",
                 resize: "none",
                 fontFamily: "inherit",
-                background: "#F9FAFB",
+                background: "rgba(255, 255, 255, 0.05)",
+                color: "var(--text-primary)",
                 boxSizing: "border-box"
               }}
             />
@@ -1904,13 +1905,13 @@ export default function Sidebar({ user, isOpen, setIsOpen }: SidebarProps) {
             width: "100%",
             maxHeight: "85vh",
             padding: "1.75rem",
-            background: "#FFFFFF",
-            border: "1px solid var(--border-dim)",
+            background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
+            border: "1px solid rgba(255, 255, 255, 0.12)",
             borderRadius: "16px",
             display: "flex",
             flexDirection: "column",
             gap: "1rem",
-            boxShadow: "0 25px 50px rgba(0, 119, 182, 0.2)",
+            boxShadow: "0 25px 50px rgba(0, 0, 0, 0.55)",
             boxSizing: "border-box",
             overflow: "hidden"
           }}>
@@ -2159,8 +2160,8 @@ export default function Sidebar({ user, isOpen, setIsOpen }: SidebarProps) {
           maxWidth: "580px",
           width: "100%",
           padding: "2rem",
-          background: "#FFFFFF",
-          border: "1px solid var(--border-dim)",
+          background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
+          border: "1px solid rgba(255, 255, 255, 0.12)",
           display: "flex",
           flexDirection: "column",
           gap: "1.25rem",

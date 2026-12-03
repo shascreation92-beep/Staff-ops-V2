@@ -81,12 +81,13 @@ export default function TeamLeadDashboard({
 
   useEffect(() => {
     const pollInterval = setInterval(() => {
+      if (document.hidden) return;
       setIsSyncing(true);
       startTransition(() => {
         router.refresh();
       });
       setTimeout(() => setIsSyncing(false), 800);
-    }, 5000); // Sync every 5 seconds
+    }, 15000); // Sync every 15 seconds when tab is visible
 
     return () => clearInterval(pollInterval);
   }, [router]);

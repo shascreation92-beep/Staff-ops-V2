@@ -74,8 +74,9 @@ export default function AssociatesRequestsList({ requests }: AssociatesRequestsL
 
   useEffect(() => {
     const interval = setInterval(() => {
+      if (document.hidden) return;
       router.refresh();
-    }, 5000);
+    }, 15000);
     return () => clearInterval(interval);
   }, [router]);
 

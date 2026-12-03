@@ -185,8 +185,8 @@ export default function AttendanceDashboard({ user }: AttendanceDashboardProps) 
         {/* Left Column: Personal Shift Controller Card */}
         <div className="glass-panel" style={{
           padding: "1.75rem",
-          background: "#FFFFFF",
-          border: "1px solid var(--border-dim)",
+          background: "var(--card-bg)",
+          border: "1px solid var(--border-gold)",
           borderRadius: "16px",
           display: "flex",
           flexDirection: "column",
@@ -229,8 +229,8 @@ export default function AttendanceDashboard({ user }: AttendanceDashboardProps) 
                 width: "100%",
                 padding: "0.85rem",
                 borderRadius: "10px",
-                border: dutyStatus === "ON_DUTY" ? "2px solid #10B981" : "1px solid var(--border-dim)",
-                background: dutyStatus === "ON_DUTY" ? "linear-gradient(135deg, #10B981, #059669)" : "#F9FAFB",
+                border: dutyStatus === "ON_DUTY" ? "2px solid #10B981" : "1px solid rgba(255, 255, 255, 0.15)",
+                background: dutyStatus === "ON_DUTY" ? "linear-gradient(135deg, #10B981, #059669)" : "rgba(255, 255, 255, 0.05)",
                 color: dutyStatus === "ON_DUTY" ? "#FFFFFF" : "var(--text-primary)",
                 fontWeight: 800,
                 fontSize: "0.9rem",
@@ -255,8 +255,8 @@ export default function AttendanceDashboard({ user }: AttendanceDashboardProps) 
                   flex: 1,
                   padding: "0.75rem",
                   borderRadius: "10px",
-                  border: dutyStatus === "ON_BREAK" ? "2px solid #F59E0B" : "1px solid var(--border-dim)",
-                  background: dutyStatus === "ON_BREAK" ? "#F59E0B" : "#FFFFFF",
+                  border: dutyStatus === "ON_BREAK" ? "2px solid #F59E0B" : "1px solid rgba(255, 255, 255, 0.15)",
+                  background: dutyStatus === "ON_BREAK" ? "#F59E0B" : "rgba(255, 255, 255, 0.05)",
                   color: dutyStatus === "ON_BREAK" ? "#FFFFFF" : "var(--text-primary)",
                   fontWeight: 700,
                   fontSize: "0.85rem",
@@ -304,8 +304,8 @@ export default function AttendanceDashboard({ user }: AttendanceDashboardProps) 
         {["SUPER_ADMIN", "COMPANY_OWNER", "TEAM_LEAD"].includes(user.role) && (
           <div className="glass-panel" style={{
             padding: "1.75rem",
-            background: "#FFFFFF",
-            border: "1px solid var(--border-dim)",
+            background: "var(--card-bg)",
+            border: "1px solid var(--border-gold)",
             borderRadius: "16px",
             display: "flex",
             flexDirection: "column",
@@ -364,10 +364,11 @@ export default function AttendanceDashboard({ user }: AttendanceDashboardProps) 
                     width: "100%",
                     padding: "0.45rem 0.75rem 0.45rem 2rem",
                     borderRadius: "8px",
-                    border: "1px solid var(--border-dim)",
+                    border: "1px solid rgba(255, 255, 255, 0.15)",
                     fontSize: "0.8rem",
                     outline: "none",
-                    background: "#F9FAFB"
+                    background: "rgba(255, 255, 255, 0.05)",
+                    color: "var(--text-primary)"
                   }}
                 />
               </div>
@@ -548,7 +549,7 @@ export default function AttendanceDashboard({ user }: AttendanceDashboardProps) 
                         alignItems: "center",
                         gap: "1.5rem",
                         padding: "0.6rem 0.85rem",
-                        background: "#FFFFFF",
+                        background: "rgba(255, 255, 255, 0.04)",
                         borderRadius: "10px",
                         border: "1px solid rgba(239, 68, 68, 0.15)",
                         fontSize: "0.78rem",
@@ -643,7 +644,7 @@ export default function AttendanceDashboard({ user }: AttendanceDashboardProps) 
                         alignItems: "center",
                         gap: "1.5rem",
                         padding: "0.6rem 0.85rem",
-                        background: "#FFFFFF",
+                        background: "rgba(255, 255, 255, 0.04)",
                         borderRadius: "10px",
                         border: "1px solid rgba(16, 185, 129, 0.15)",
                         fontSize: "0.78rem",
@@ -662,7 +663,7 @@ export default function AttendanceDashboard({ user }: AttendanceDashboardProps) 
                       </div>
 
                       {m.notes && (
-                        <div style={{ fontSize: "0.75rem", fontStyle: "italic", color: "var(--text-secondary)", background: "#F9FAFB", padding: "0.4rem 0.75rem", borderRadius: "6px", borderLeft: "3px solid #10B981" }}>
+                        <div style={{ fontSize: "0.75rem", fontStyle: "italic", color: "var(--text-secondary)", background: "rgba(255, 255, 255, 0.04)", padding: "0.4rem 0.75rem", borderRadius: "6px", borderLeft: "3px solid #10B981" }}>
                           &quot;{m.notes}&quot;
                         </div>
                       )}
@@ -743,7 +744,7 @@ export default function AttendanceDashboard({ user }: AttendanceDashboardProps) 
                         alignItems: "center",
                         gap: "1.5rem",
                         padding: "0.6rem 0.85rem",
-                        background: "#FFFFFF",
+                        background: "rgba(255, 255, 255, 0.04)",
                         borderRadius: "10px",
                         border: "1px solid rgba(245, 158, 11, 0.15)",
                         fontSize: "0.78rem",
@@ -762,7 +763,7 @@ export default function AttendanceDashboard({ user }: AttendanceDashboardProps) 
                       </div>
 
                       {m.notes && (
-                        <div style={{ fontSize: "0.75rem", fontStyle: "italic", color: "var(--text-secondary)", background: "#F9FAFB", padding: "0.4rem 0.75rem", borderRadius: "6px", borderLeft: "3px solid #F59E0B" }}>
+                        <div style={{ fontSize: "0.75rem", fontStyle: "italic", color: "var(--text-secondary)", background: "rgba(255, 255, 255, 0.04)", padding: "0.4rem 0.75rem", borderRadius: "6px", borderLeft: "3px solid #F59E0B" }}>
                           &quot;{m.notes}&quot;
                         </div>
                       )}
@@ -797,13 +798,13 @@ export default function AttendanceDashboard({ user }: AttendanceDashboardProps) 
             maxWidth: "460px",
             width: "100%",
             padding: "1.75rem",
-            background: "#FFFFFF",
-            border: "1px solid var(--border-dim)",
+            background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
+            border: "1px solid rgba(255, 255, 255, 0.12)",
             borderRadius: "16px",
             display: "flex",
             flexDirection: "column",
             gap: "1rem",
-            boxShadow: "0 20px 40px rgba(0, 119, 182, 0.15)",
+            boxShadow: "0 20px 40px rgba(0, 0, 0, 0.55)",
             boxSizing: "border-box"
           }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -837,7 +838,8 @@ export default function AttendanceDashboard({ user }: AttendanceDashboardProps) 
                 outline: "none",
                 resize: "none",
                 fontFamily: "inherit",
-                background: "#F9FAFB",
+                background: "rgba(255, 255, 255, 0.05)",
+                color: "var(--text-primary)",
                 boxSizing: "border-box"
               }}
             />

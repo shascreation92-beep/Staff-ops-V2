@@ -26,34 +26,45 @@ export async function GET() {
     const vintedPlatform = dbPlatforms.find(p => p.name.toLowerCase().includes("vinted"));
     const gumtreePlatform = dbPlatforms.find(p => p.name.toLowerCase().includes("gumtree"));
 
-    const fbWhere = fbPlatform ? { platformId: fbPlatform.id } : { platform: { name: { contains: "facebook" } } };
-    const vintedWhere = vintedPlatform ? { platformId: vintedPlatform.id } : { platform: { name: { contains: "vinted" } } };
-    const gumtreeWhere = gumtreePlatform ? { platformId: gumtreePlatform.id } : { platform: { name: { contains: "gumtree" } } };
+    const grouped = await db.account.groupBy({
+      by: ["platformId", "status", "issueType", "verificationStatus"],
+      where: { createdById: userId, isArchived: false },
+      _count: { _all: true },
+    });
 
-    const [
-      saTotalAccounts,
-      fbTotal, fbActive, fbVerified, fbUnverified, fbMarketplace, fbIdentity, fbCode, fbSuspended,
-      vintedTotal, vintedVerified, vintedUnverified, vintedSuspended,
-      gumtreeTotal, gumtreeVerified, gumtreeUnverified, gumtreeSuspended
-    ] = await Promise.all([
-      db.account.count({ where: { createdById: userId, isArchived: false } }),
-      db.account.count({ where: { createdById: userId, isArchived: false, ...fbWhere } }),
-      db.account.count({ where: { createdById: userId, status: "SORTED", issueType: { notIn: ["Marketplace Issue", "Identity Issue", "Suspended", "Code Issue"] }, isArchived: false, ...fbWhere } }),
-      db.account.count({ where: { createdById: userId, verificationStatus: "Yes", isArchived: false, ...fbWhere } }),
-      db.account.count({ where: { createdById: userId, verificationStatus: "No", isArchived: false, ...fbWhere } }),
-      db.account.count({ where: { createdById: userId, status: "SORTED", issueType: "Marketplace Issue", isArchived: false, ...fbWhere } }),
-      db.account.count({ where: { createdById: userId, status: "SORTED", issueType: "Identity Issue", isArchived: false, ...fbWhere } }),
-      db.account.count({ where: { createdById: userId, status: "SORTED", issueType: "Code Issue", isArchived: false, ...fbWhere } }),
-      db.account.count({ where: { createdById: userId, status: "SORTED", issueType: "Suspended", isArchived: false, ...fbWhere } }),
-      db.account.count({ where: { createdById: userId, isArchived: false, ...vintedWhere } }),
-      db.account.count({ where: { createdById: userId, verificationStatus: "Yes", isArchived: false, ...vintedWhere } }),
-      db.account.count({ where: { createdById: userId, verificationStatus: "No", isArchived: false, ...vintedWhere } }),
-      db.account.count({ where: { createdById: userId, status: "SORTED", issueType: "Suspended", isArchived: false, ...vintedWhere } }),
-      db.account.count({ where: { createdById: userId, isArchived: false, ...gumtreeWhere } }),
-      db.account.count({ where: { createdById: userId, verificationStatus: "Yes", isArchived: false, ...gumtreeWhere } }),
-      db.account.count({ where: { createdById: userId, verificationStatus: "No", isArchived: false, ...gumtreeWhere } }),
-      db.account.count({ where: { createdById: userId, status: "SORTED", issueType: "Suspended", isArchived: false, ...gumtreeWhere } }),
-    ]);
+    const issueTypesSet = new Set(["Marketplace Issue", "Identity Issue", "Suspended", "Code Issue"]);
+    let saTotalAccounts = 0;
+    let fbTotal = 0, fbActive = 0, fbVerified = 0, fbUnverified = 0, fbMarketplace = 0, fbIdentity = 0, fbCode = 0, fbSuspended = 0;
+    let vintedTotal = 0, vintedVerified = 0, vintedUnverified = 0, vintedSuspended = 0;
+    let gumtreeTotal = 0, gumtreeVerified = 0, gumtreeUnverified = 0, gumtreeSuspended = 0;
+
+    for (const row of grouped) {
+      const count = row._count._all;
+      saTotalAccounts += count;
+
+      if (fbPlatform && row.platformId === fbPlatform.id) {
+        fbTotal += count;
+        if (row.verificationStatus === "Yes") fbVerified += count;
+        else if (row.verificationStatus === "No") fbUnverified += count;
+        if (row.status === "SORTED") {
+          if (!row.issueType || !issueTypesSet.has(row.issueType)) fbActive += count;
+          else if (row.issueType === "Marketplace Issue") fbMarketplace += count;
+          else if (row.issueType === "Identity Issue") fbIdentity += count;
+          else if (row.issueType === "Code Issue") fbCode += count;
+          else if (row.issueType === "Suspended") fbSuspended += count;
+        }
+      } else if (vintedPlatform && row.platformId === vintedPlatform.id) {
+        vintedTotal += count;
+        if (row.verificationStatus === "Yes") vintedVerified += count;
+        else if (row.verificationStatus === "No") vintedUnverified += count;
+        if (row.status === "SORTED" && row.issueType === "Suspended") vintedSuspended += count;
+      } else if (gumtreePlatform && row.platformId === gumtreePlatform.id) {
+        gumtreeTotal += count;
+        if (row.verificationStatus === "Yes") gumtreeVerified += count;
+        else if (row.verificationStatus === "No") gumtreeUnverified += count;
+        if (row.status === "SORTED" && row.issueType === "Suspended") gumtreeSuspended += count;
+      }
+    }
 
     return NextResponse.json({
       saTotalAccounts,
@@ -76,6 +87,7 @@ export async function GET() {
       gumtreeSuspended
     });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || "Failed to load dashboard metrics" }, { status: 500 });
+    console.error("Dashboard stats API error:", error);
+    return NextResponse.json({ error: "Failed to load dashboard metrics" }, { status: 500 });
   }
 }

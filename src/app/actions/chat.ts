@@ -584,23 +584,34 @@ export async function getStarredMessagesAction() {
     orderBy: { createdAt: "desc" }
   });
 
+  const messageIds = stars.map((s) => s.messageId).filter((id): id is string => Boolean(id));
+  const groupMessageIds = stars.map((s) => s.groupMessageId).filter((id): id is string => Boolean(id));
+
+  const [directMsgs, groupMsgs] = await Promise.all([
+    messageIds.length > 0
+      ? db.chatmessage.findMany({
+          where: { id: { in: messageIds } },
+          include: { user_chatmessage_senderIdTouser: { select: { name: true } } }
+        })
+      : Promise.resolve([]),
+    groupMessageIds.length > 0
+      ? db.chatgroupmessage.findMany({
+          where: { id: { in: groupMessageIds } },
+          include: { sender: { select: { name: true } } }
+        })
+      : Promise.resolve([])
+  ]);
+
+  const directMap = new Map(directMsgs.map((m) => [m.id, m]));
+  const groupMap = new Map(groupMsgs.map((m) => [m.id, m]));
+
   const starredItems = [];
   for (const star of stars) {
     if (star.messageId) {
-      const msg = await db.chatmessage.findUnique({
-        where: { id: star.messageId },
-        include: {
-          user_chatmessage_senderIdTouser: { select: { name: true } }
-        }
-      });
+      const msg = directMap.get(star.messageId);
       if (msg) starredItems.push({ ...msg, isGroup: false, senderName: msg.user_chatmessage_senderIdTouser.name });
     } else if (star.groupMessageId) {
-      const msg = await db.chatgroupmessage.findUnique({
-        where: { id: star.groupMessageId },
-        include: {
-          sender: { select: { name: true } }
-        }
-      });
+      const msg = groupMap.get(star.groupMessageId);
       if (msg) starredItems.push({ ...msg, isGroup: true, senderName: msg.sender.name });
     }
   }

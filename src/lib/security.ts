@@ -2,7 +2,11 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
 const ENCRYPTION_KEY = process.env.ENCRYPTION_KEY || "worknode_staffops_secret_key_32b!"; // 32 characters
+if (process.env.NODE_ENV === "production" && !process.env.ENCRYPTION_KEY) {
+  console.error("[SECURITY WARNING] ENCRYPTION_KEY env var is not set in production; using fallback key.");
+}
 const ALGORITHM = "aes-256-gcm";
+const DERIVED_KEY = crypto.scryptSync(ENCRYPTION_KEY, "salt", 32);
 
 /**
  * Encrypt sensitive credentials (AES-256-GCM)
@@ -14,8 +18,7 @@ export function encryptCredential(text: string | null | undefined): string | nul
 
   try {
     const iv = crypto.randomBytes(12);
-    const key = crypto.scryptSync(ENCRYPTION_KEY, "salt", 32);
-    const cipher = crypto.createCipheriv(ALGORITHM, key, iv);
+    const cipher = crypto.createCipheriv(ALGORITHM, DERIVED_KEY, iv);
     
     let encrypted = cipher.update(text, "utf8", "hex");
     encrypted += cipher.final("hex");
@@ -43,8 +46,7 @@ export function decryptCredential(encryptedText: string | null | undefined): str
     const authTag = Buffer.from(parts[2], "hex");
     const encrypted = parts[3];
 
-    const key = crypto.scryptSync(ENCRYPTION_KEY, "salt", 32);
-    const decipher = crypto.createDecipheriv(ALGORITHM, key, iv);
+    const decipher = crypto.createDecipheriv(ALGORITHM, DERIVED_KEY, iv);
     decipher.setAuthTag(authTag);
 
     let decrypted = decipher.update(encrypted, "hex", "utf8");
@@ -131,6 +133,17 @@ const loginAttemptsStore = new Map<string, RateLimitRecord>();
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCKOUT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes lockout
 const ATTEMPT_WINDOW_MS = 15 * 60 * 1000; // 15 minute sliding window
+const MAX_RATE_LIMIT_ENTRIES = 10000;
+
+function pruneExpiredRateLimits(now: number) {
+  if (loginAttemptsStore.size < MAX_RATE_LIMIT_ENTRIES) return;
+  for (const [key, rec] of loginAttemptsStore.entries()) {
+    const expiredLock = rec.lockedUntil ? now >= rec.lockedUntil : true;
+    if (expiredLock && now - rec.firstAttemptAt > ATTEMPT_WINDOW_MS) {
+      loginAttemptsStore.delete(key);
+    }
+  }
+}
 
 export function checkLoginRateLimit(identifier: string): { isAllowed: boolean; retryAfterSeconds?: number } {
   const now = Date.now();
@@ -157,6 +170,7 @@ export function checkLoginRateLimit(identifier: string): { isAllowed: boolean; r
 
 export function recordFailedLoginAttempt(identifier: string): { isLockedOut: boolean; remainingAttempts: number; retryAfterSeconds?: number } {
   const now = Date.now();
+  pruneExpiredRateLimits(now);
   let record = loginAttemptsStore.get(identifier);
 
   if (!record || (now - record.firstAttemptAt > ATTEMPT_WINDOW_MS)) {

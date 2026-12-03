@@ -1,9 +1,21 @@
 import { NextResponse } from "next/server";
 import { getServerAuthSession } from "@/lib/auth-helpers";
+import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 
 export const dynamic = "force-dynamic";
+
+function matchesMagicBytes(ext: string, buf: Buffer): boolean {
+  if (buf.length < 4) return false;
+  if (ext === ".png") return buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+  if (ext === ".jpg" || ext === ".jpeg") return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  if (ext === ".gif") return buf.subarray(0, 4).toString("ascii") === "GIF8";
+  if (ext === ".webp") return buf.length >= 12 && buf.subarray(0, 4).toString("ascii") === "RIFF" && buf.subarray(8, 12).toString("ascii") === "WEBP";
+  if (ext === ".pdf") return buf.subarray(0, 4).toString("ascii") === "%PDF";
+  if (ext === ".zip") return buf[0] === 0x50 && buf[1] === 0x4b;
+  return true;
+}
 
 export async function POST(req: Request) {
   const session = await getServerAuthSession();
@@ -44,16 +56,15 @@ export async function POST(req: Request) {
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
-    // Create attachments upload directory
-    const uploadDir = path.join(process.cwd(), "public", "uploads", "attachments");
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
+    if (!matchesMagicBytes(ext, buffer)) {
+      return NextResponse.json({ error: "File contents do not match its extension." }, { status: 400 });
     }
 
-    // Sanitize filename to prevent directory traversal or invalid characters
-    const timestamp = Date.now();
-    const sanitizedName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
-    const uniqueFileName = `${timestamp}_${sanitizedName}`;
+    // Create attachments upload directory
+    const uploadDir = path.join(process.cwd(), "public", "uploads", "attachments");
+    await fs.promises.mkdir(uploadDir, { recursive: true });
+
+    const uniqueFileName = `${crypto.randomUUID()}${ext}`;
     const filePath = path.join(uploadDir, uniqueFileName);
 
     await fs.promises.writeFile(filePath, buffer);
@@ -68,6 +79,6 @@ export async function POST(req: Request) {
     });
   } catch (error: any) {
     console.error("File upload error:", error);
-    return NextResponse.json({ error: error.message || "Failed to process file upload." }, { status: 500 });
+    return NextResponse.json({ error: "Failed to process file upload." }, { status: 500 });
   }
 }

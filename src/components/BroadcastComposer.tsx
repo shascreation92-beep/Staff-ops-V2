@@ -103,11 +103,12 @@ export default function BroadcastComposer({ currentUser, initialAnnouncements }:
             display: "flex",
             flexDirection: "column",
             gap: "1.25rem",
-            background: "#FFFFFF",
+            background: "var(--card-bg)",
+            backdropFilter: "blur(16px)",
             padding: "1.75rem",
-            borderRadius: "8px",
-            border: "1px solid var(--border-dim)",
-            boxShadow: "0 4px 20px rgba(0,0,0,0.02)"
+            borderRadius: "12px",
+            border: "1px solid var(--border-gold)",
+            boxShadow: "var(--shadow-premium)"
           }}
         >
           <div className="form-group">
@@ -160,7 +161,7 @@ export default function BroadcastComposer({ currentUser, initialAnnouncements }:
                 const parsed = parseAnnTitle(ann.title);
                 
                 return (
-                  <div key={ann.id} style={{ padding: "0.85rem", background: "#FFFFFF", border: "1px solid var(--border-gold)", borderRadius: "var(--border-radius-sm)", display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+                  <div key={ann.id} style={{ padding: "0.85rem", background: "var(--card-bg)", border: "1px solid var(--border-gold)", borderRadius: "var(--border-radius-sm)", display: "flex", flexDirection: "column", gap: "0.35rem" }}>
                     <span style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--text-primary)" }}>
                       {parsed.text}
                     </span>

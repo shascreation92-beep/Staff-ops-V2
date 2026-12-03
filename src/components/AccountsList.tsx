@@ -102,8 +102,9 @@ export default function AccountsList({
 
   useEffect(() => {
     const interval = setInterval(() => {
+      if (document.hidden) return;
       router.refresh();
-    }, 5000);
+    }, 15000);
     return () => clearInterval(interval);
   }, [router]);
 

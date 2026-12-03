@@ -1386,8 +1386,8 @@ pause
           {/* Sub-toolbar with Bulk Selection & View Switcher */}
           <div style={{
             padding: "0.75rem 1.25rem",
-            background: "#FFFFFF",
-            border: "1px solid var(--border-dim)",
+            background: "var(--card-bg)",
+            border: "1px solid var(--border-gold)",
             borderRadius: "12px",
             display: "flex",
             justifyContent: "space-between",
@@ -1471,10 +1471,10 @@ pause
                   fontSize: "0.78rem",
                   fontWeight: 800,
                   borderRadius: "8px",
-                  border: "1px solid #CBD5E1",
+                  border: "1px solid var(--border-gold)",
                   cursor: "pointer",
-                  background: "#FFFFFF",
-                  color: "#1E293B",
+                  background: "var(--bg-secondary)",
+                  color: "var(--text-primary)",
                   display: "flex",
                   alignItems: "center",
                   gap: "0.4rem",
@@ -1507,8 +1507,8 @@ pause
             <div style={{
               padding: "3rem",
               textAlign: "center",
-              background: "#FFFFFF",
-              border: "1px dashed var(--border-dim)",
+              background: "var(--card-bg)",
+              border: "1px dashed var(--border-gold)",
               borderRadius: "12px",
               color: "var(--text-muted)"
             }}>
@@ -1574,8 +1574,8 @@ pause
                           key={snap.id} 
                           className="glass-panel" 
                           style={{
-                            background: "#FFFFFF",
-                            border: isSelected ? "2px solid #8B5CF6" : "1px solid var(--border-dim)",
+                            background: "var(--card-bg)",
+                            border: isSelected ? "2px solid #8B5CF6" : "1px solid var(--border-gold)",
                             borderRadius: "12px",
                             overflow: "hidden",
                             display: "flex",

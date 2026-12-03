@@ -421,7 +421,8 @@ export default function ChatShard({
       position: "top-right",
       style: {
         borderLeft: "5px solid var(--gold-glow)",
-        background: "#FFFFFF",
+        background: "var(--bg-secondary)",
+        color: "var(--text-primary)",
         padding: "0.75rem 1rem",
         borderRadius: "12px",
         boxShadow: "var(--shadow-premium)"
@@ -2497,7 +2498,7 @@ export default function ChatShard({
       {/* Main Chat / Broadcast Area */}
       {activeContact === "BROADCAST" ? (
         /* Multi-User Broadcast Panel */
-        <div style={{ display: "flex", flexDirection: "column", background: "#FFFFFF", height: "100%", padding: "1.5rem", minHeight: 0, overflow: "hidden" }}>
+        <div style={{ display: "flex", flexDirection: "column", background: "var(--bg-secondary)", height: "100%", padding: "1.5rem", minHeight: 0, overflow: "hidden" }}>
           <div style={{ borderBottom: "1px solid var(--border-dim)", paddingBottom: "0.75rem", marginBottom: "1rem" }}>
             <h3 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--text-primary)" }}>📢 Broadcast Operations Announcement</h3>
             <p style={{ fontSize: "0.72rem", color: "var(--text-muted)", marginTop: "0.15rem" }}>
@@ -3128,13 +3129,13 @@ export default function ChatShard({
                 <div 
                   className="glass-panel"
                   style={{
-                    background: "rgba(255, 255, 255, 0.95)",
+                    background: "rgba(20, 18, 38, 0.95)",
                     backdropFilter: "blur(20px)",
                     borderRadius: "20px",
                     padding: "2rem",
                     textAlign: "center",
-                    boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
-                    border: "1px solid rgba(255, 255, 255, 0.5)",
+                    boxShadow: "0 20px 40px rgba(0,0,0,0.5)",
+                    border: "1px solid rgba(255, 255, 255, 0.12)",
                     maxWidth: "340px",
                     display: "flex",
                     flexDirection: "column",
@@ -3341,9 +3342,9 @@ export default function ChatShard({
                 right: "1.5rem",
                 marginBottom: "0.5rem",
                 padding: "0.5rem",
-                background: "#FFFFFF",
+                background: "var(--bg-secondary)",
                 zIndex: 200,
-                boxShadow: "0 -4px 20px rgba(0,0,0,0.08)",
+                boxShadow: "0 -4px 20px rgba(0,0,0,0.45)",
                 display: "flex",
                 flexDirection: "column",
                 gap: "0.25rem"
@@ -3381,9 +3382,9 @@ export default function ChatShard({
                 right: "1.5rem",
                 marginBottom: "0.5rem",
                 padding: "0.5rem",
-                background: "#FFFFFF",
+                background: "var(--bg-secondary)",
                 zIndex: 200,
-                boxShadow: "0 -4px 20px rgba(0,0,0,0.08)",
+                boxShadow: "0 -4px 20px rgba(0,0,0,0.45)",
                 display: "flex",
                 flexDirection: "column",
                 gap: "0.25rem",
@@ -3439,7 +3440,7 @@ export default function ChatShard({
                 left: "1.5rem",
                 marginBottom: "0.5rem",
                 padding: "0.75rem",
-                background: "#FFFFFF",
+                background: "var(--bg-secondary)",
                 zIndex: 100,
                 display: "flex",
                 flexDirection: "column",
@@ -4592,13 +4593,13 @@ export default function ChatShard({
             style={{
               width: "100%",
               maxWidth: "440px",
-              background: "rgba(255, 255, 255, 0.95)",
+              background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
               backdropFilter: "blur(20px)",
               WebkitBackdropFilter: "blur(20px)",
               borderRadius: "24px",
               padding: "2rem",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.15)",
-              border: "1px solid rgba(255, 255, 255, 0.5)",
+              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.55)",
+              border: "1px solid rgba(255, 255, 255, 0.12)",
               display: "flex",
               flexDirection: "column",
               gap: "1.25rem",
@@ -4762,12 +4763,12 @@ export default function ChatShard({
             style={{
               width: "100%",
               maxWidth: "440px",
-              background: "rgba(255, 255, 255, 0.95)",
+              background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
               backdropFilter: "blur(20px)",
               borderRadius: "24px",
               padding: "2rem",
-              boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
-              border: "1px solid rgba(255, 255, 255, 0.5)",
+              boxShadow: "0 20px 40px rgba(0,0,0,0.55)",
+              border: "1px solid rgba(255, 255, 255, 0.12)",
               display: "flex",
               flexDirection: "column",
               gap: "1.25rem",
@@ -4819,7 +4820,7 @@ export default function ChatShard({
                   outline: "none",
                   resize: "none",
                   fontFamily: "var(--font-sans)",
-                  background: "#FFFFFF",
+                  background: "rgba(255, 255, 255, 0.05)",
                   color: "var(--text-primary)"
                 }}
               />
@@ -4871,10 +4872,10 @@ export default function ChatShard({
           right: 0,
           width: "360px",
           height: "100%",
-          background: "rgba(255, 255, 255, 0.85)",
+          background: "rgba(20, 18, 38, 0.96)",
           backdropFilter: "blur(20px)",
-          boxShadow: "-10px 0 30px rgba(0, 0, 0, 0.1)",
-          borderLeft: "1px solid rgba(255, 255, 255, 0.4)",
+          boxShadow: "-10px 0 30px rgba(0, 0, 0, 0.5)",
+          borderLeft: "1px solid rgba(255, 255, 255, 0.12)",
           zIndex: 1000,
           display: "flex",
           flexDirection: "column",
@@ -4960,12 +4961,12 @@ export default function ChatShard({
             style={{
               width: "100%",
               maxWidth: "420px",
-              background: "rgba(255, 255, 255, 0.96)",
+              background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
               backdropFilter: "blur(20px)",
               borderRadius: "24px",
               padding: "1.75rem",
-              boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
-              border: "1px solid rgba(255, 255, 255, 0.5)",
+              boxShadow: "0 20px 40px rgba(0,0,0,0.55)",
+              border: "1px solid rgba(255, 255, 255, 0.12)",
               display: "flex",
               flexDirection: "column",
               gap: "1.2rem",
@@ -5497,12 +5498,12 @@ export default function ChatShard({
             style={{
               width: "100%",
               maxWidth: "380px",
-              background: "rgba(255, 255, 255, 0.95)",
+              background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
               backdropFilter: "blur(20px)",
               borderRadius: "24px",
               padding: "1.75rem",
-              boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
-              border: "1px solid rgba(255, 255, 255, 0.5)",
+              boxShadow: "0 20px 40px rgba(0,0,0,0.55)",
+              border: "1px solid rgba(255, 255, 255, 0.12)",
               display: "flex",
               flexDirection: "column",
               gap: "1.25rem",

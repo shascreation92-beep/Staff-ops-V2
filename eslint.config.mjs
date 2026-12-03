@@ -25,7 +25,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    "scratch/**"
+    "scratch/**",
+    "desktop-agent/**",
+    "public/desktop-agent/**"
   ]),
 ]);
 

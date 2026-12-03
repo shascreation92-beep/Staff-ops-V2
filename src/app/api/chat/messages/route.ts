@@ -23,12 +23,14 @@ export async function GET(req: Request) {
           ]
         },
         orderBy: {
-          createdAt: "asc"
-        }
+          createdAt: "desc"
+        },
+        take: 200
       });
-      return NextResponse.json(allMsgs);
+      return NextResponse.json(allMsgs.reverse());
     } catch (error: any) {
-      return NextResponse.json({ error: error.message || "Failed to fetch all messages" }, { status: 500 });
+      console.error("Failed to fetch all messages:", error);
+      return NextResponse.json({ error: "Failed to fetch all messages" }, { status: 500 });
     }
   }
 
@@ -59,10 +61,11 @@ export async function GET(req: Request) {
           }
         },
         orderBy: {
-          createdAt: "asc"
-        }
+          createdAt: "desc"
+        },
+        take: 200
       });
-      return NextResponse.json(messages);
+      return NextResponse.json(messages.reverse());
     }
 
     // Automatically mark direct messages as read when loading thread
@@ -85,12 +88,14 @@ export async function GET(req: Request) {
         ]
       },
       orderBy: {
-        createdAt: "asc"
-      }
+        createdAt: "desc"
+      },
+      take: 200
     });
 
-    return NextResponse.json(messages);
+    return NextResponse.json(messages.reverse());
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || "Failed to fetch messages" }, { status: 500 });
+    console.error("Failed to fetch messages:", error);
+    return NextResponse.json({ error: "Failed to fetch messages" }, { status: 500 });
   }
 }

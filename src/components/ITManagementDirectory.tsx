@@ -579,7 +579,7 @@ export default function ITManagementDirectory({
           <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
             <div style={{
               height: "36px",
-              background: "#FFFFFF",
+              background: "var(--card-bg)",
               border: "1px solid var(--border-dim)",
               borderRadius: "6px",
               padding: "0 0.75rem",
@@ -595,7 +595,7 @@ export default function ITManagementDirectory({
             </div>
             <div style={{
               height: "36px",
-              background: "#FFFFFF",
+              background: "var(--card-bg)",
               border: "1px solid rgba(16, 185, 129, 0.25)",
               borderRadius: "6px",
               padding: "0 0.75rem",
@@ -613,7 +613,7 @@ export default function ITManagementDirectory({
             </div>
             <div style={{
               height: "36px",
-              background: "#FFFFFF",
+              background: "var(--card-bg)",
               border: "1px solid rgba(239, 68, 68, 0.25)",
               borderRadius: "6px",
               padding: "0 0.75rem",
@@ -1267,7 +1267,7 @@ export default function ITManagementDirectory({
             maxWidth: "768px",
             padding: "2rem",
             border: "1px solid var(--border-gold)",
-            background: "#FFFFFF",
+            background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
             display: "flex",
             flexDirection: "column",
             gap: "1.5rem",
@@ -1448,8 +1448,8 @@ export default function ITManagementDirectory({
             maxWidth: "420px",
             width: "100%",
             padding: "2rem",
-            background: "#FFFFFF",
-            border: "1px solid var(--border-dim)",
+            background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
+            border: "1px solid rgba(255, 255, 255, 0.12)",
             display: "flex",
             flexDirection: "column",
             gap: "1.25rem",
@@ -1524,7 +1524,8 @@ export default function ITManagementDirectory({
           padding: "1rem"
         }}>
           <div className="glass-panel" style={{
-            background: "#FFFFFF",
+            background: "linear-gradient(180deg, #1A1733 0%, #100E24 100%)",
+            border: "1px solid rgba(255, 255, 255, 0.12)",
             width: "100%",
             maxWidth: "520px",
             padding: "1.75rem",
@@ -1556,7 +1557,7 @@ export default function ITManagementDirectory({
                     required
                     value={assetTag}
                     onChange={(e) => setAssetTag(e.target.value)}
-                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid #D1D5DB" }}
+                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid rgba(255, 255, 255, 0.15)", background: "rgba(255, 255, 255, 0.05)", color: "var(--text-primary)" }}
                     placeholder="LAP-101"
                   />
                 </div>
@@ -1567,7 +1568,7 @@ export default function ITManagementDirectory({
                     required
                     value={serialNumber}
                     onChange={(e) => setSerialNumber(e.target.value)}
-                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid #D1D5DB" }}
+                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid rgba(255, 255, 255, 0.15)", background: "rgba(255, 255, 255, 0.05)", color: "var(--text-primary)" }}
                     placeholder="SN-78493021"
                   />
                 </div>
@@ -1581,7 +1582,7 @@ export default function ITManagementDirectory({
                     required
                     value={brand}
                     onChange={(e) => setBrand(e.target.value)}
-                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid #D1D5DB" }}
+                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid rgba(255, 255, 255, 0.15)", background: "rgba(255, 255, 255, 0.05)", color: "var(--text-primary)" }}
                     placeholder="Dell / HP / Lenovo"
                   />
                 </div>
@@ -1591,7 +1592,7 @@ export default function ITManagementDirectory({
                     type="text"
                     value={model}
                     onChange={(e) => setModel(e.target.value)}
-                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid #D1D5DB" }}
+                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid rgba(255, 255, 255, 0.15)", background: "rgba(255, 255, 255, 0.05)", color: "var(--text-primary)" }}
                     placeholder="Latitude 5420"
                   />
                 </div>
@@ -1604,7 +1605,7 @@ export default function ITManagementDirectory({
                     type="text"
                     value={specsCpu}
                     onChange={(e) => setSpecsCpu(e.target.value)}
-                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid #D1D5DB" }}
+                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid rgba(255, 255, 255, 0.15)", background: "rgba(255, 255, 255, 0.05)", color: "var(--text-primary)" }}
                     placeholder="Core i5-11th Gen"
                   />
                 </div>
@@ -1614,7 +1615,7 @@ export default function ITManagementDirectory({
                     type="text"
                     value={specsRam}
                     onChange={(e) => setSpecsRam(e.target.value)}
-                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid #D1D5DB" }}
+                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid rgba(255, 255, 255, 0.15)", background: "rgba(255, 255, 255, 0.05)", color: "var(--text-primary)" }}
                     placeholder="16GB DDR4"
                   />
                 </div>
@@ -1624,7 +1625,7 @@ export default function ITManagementDirectory({
                     type="text"
                     value={specsStorage}
                     onChange={(e) => setSpecsStorage(e.target.value)}
-                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid #D1D5DB" }}
+                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid rgba(255, 255, 255, 0.15)", background: "rgba(255, 255, 255, 0.05)", color: "var(--text-primary)" }}
                     placeholder="512GB SSD"
                   />
                 </div>
@@ -1635,7 +1636,7 @@ export default function ITManagementDirectory({
                 <select
                   value={assigneeUserId}
                   onChange={(e) => setAssigneeUserId(e.target.value)}
-                  style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid #D1D5DB" }}
+                  style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid rgba(255, 255, 255, 0.15)", background: "rgba(255, 255, 255, 0.05)", color: "var(--text-primary)" }}
                 >
                   <option value="">-- Unassigned --</option>
                   {allStaff.map((staff) => (
@@ -1653,7 +1654,7 @@ export default function ITManagementDirectory({
                     type="text"
                     value={laptopPassword}
                     onChange={(e) => setLaptopPassword(e.target.value)}
-                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid #D1D5DB" }}
+                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid rgba(255, 255, 255, 0.15)", background: "rgba(255, 255, 255, 0.05)", color: "var(--text-primary)" }}
                     placeholder="Staff@1234"
                   />
                 </div>
@@ -1662,7 +1663,7 @@ export default function ITManagementDirectory({
                   <select
                     value={conditionStatus}
                     onChange={(e: any) => setConditionStatus(e.target.value)}
-                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid #D1D5DB" }}
+                    style={{ width: "100%", padding: "0.45rem", borderRadius: "4px", border: "1px solid rgba(255, 255, 255, 0.15)", background: "rgba(255, 255, 255, 0.05)", color: "var(--text-primary)" }}
                   >
                     <option value="EXCELLENT">EXCELLENT</option>
                     <option value="GOOD">GOOD</option>
