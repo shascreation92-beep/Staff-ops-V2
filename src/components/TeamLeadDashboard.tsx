@@ -87,7 +87,7 @@ export default function TeamLeadDashboard({
         router.refresh();
       });
       setTimeout(() => setIsSyncing(false), 800);
-    }, 15000); // Sync every 15 seconds when tab is visible
+    }, 30000); // Sync every 30 seconds when tab is visible
 
     return () => clearInterval(pollInterval);
   }, [router]);

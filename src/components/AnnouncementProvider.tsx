@@ -288,7 +288,7 @@ export function AnnouncementProvider({ children }: { children: React.ReactNode }
     const timer = setInterval(() => {
       if (document.hidden) return;
       checkNewAnnouncements();
-    }, 15000);
+    }, 60000);
     return () => clearInterval(timer);
   }, [session?.user?.id]);
 

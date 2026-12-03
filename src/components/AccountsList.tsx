@@ -104,7 +104,7 @@ export default function AccountsList({
     const interval = setInterval(() => {
       if (document.hidden) return;
       router.refresh();
-    }, 15000);
+    }, 30000);
     return () => clearInterval(interval);
   }, [router]);
 

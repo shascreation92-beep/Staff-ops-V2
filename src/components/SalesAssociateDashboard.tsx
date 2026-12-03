@@ -69,7 +69,7 @@ export default function SalesAssociateDashboard({ initialStats, userName, teamLe
         // Add a slight delay to the syncing state to make it look smooth
         setTimeout(() => setIsSyncing(false), 800);
       }
-    }, 15000); // sync every 15 seconds when tab is visible
+    }, 30000); // sync every 30 seconds when tab is visible
 
     return () => clearInterval(pollInterval);
   }, []);

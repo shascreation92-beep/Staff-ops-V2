@@ -76,7 +76,7 @@ export default function AssociatesRequestsList({ requests }: AssociatesRequestsL
     const interval = setInterval(() => {
       if (document.hidden) return;
       router.refresh();
-    }, 15000);
+    }, 30000);
     return () => clearInterval(interval);
   }, [router]);
 

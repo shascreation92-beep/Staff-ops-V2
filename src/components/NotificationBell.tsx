@@ -300,8 +300,8 @@ export default function NotificationBell() {
     };
     handlePoll();
 
-    // Fast live polling every 3 seconds when tab is active
-    const interval = setInterval(handlePoll, 3000);
+    // Poll every 30 seconds when tab is active (instant updates still arrive via the notification-updated event)
+    const interval = setInterval(handlePoll, 30000);
 
     // Listen for instant notification update events across the app
     window.addEventListener("notification-updated", handlePoll);
