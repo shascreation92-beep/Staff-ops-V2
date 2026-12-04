@@ -6,8 +6,13 @@ import AccountsList from "@/components/AccountsList";
 
 export const dynamic = "force-dynamic";
 
-export default async function AccountsPage() {
+export default async function AccountsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ platform?: string; status?: string }>;
+}) {
   const user = await enforceAuth();
+  const resolvedSearchParams = searchParams ? await searchParams : {};
   const companyFilter = getCompanyFilter(user);
 
   // Fetch accounts scoped to company (or personal if Team Lead / Sales Associate)
@@ -137,6 +142,19 @@ export default async function AccountsPage() {
     }
   });
 
+  const platformParam =
+    typeof resolvedSearchParams.platform === "string"
+      ? resolvedSearchParams.platform.trim().toLowerCase()
+      : "";
+  const matchedPlatform = platformParam
+    ? platforms.find((p) => p.name.toLowerCase().includes(platformParam))
+    : null;
+  const initialPlatformId = matchedPlatform ? matchedPlatform.id : "ALL";
+  const initialStatus =
+    typeof resolvedSearchParams.status === "string" && resolvedSearchParams.status.trim()
+      ? resolvedSearchParams.status.trim()
+      : "ALL";
+
   return (
     <DashboardLayout user={{ ...user, companyName }}>
       <AccountsList
@@ -147,6 +165,8 @@ export default async function AccountsPage() {
         rules={rulesMap}
         duplicateMap={duplicateMap}
         teamLeads={teamLeads}
+        initialPlatformId={initialPlatformId}
+        initialStatus={initialStatus}
       />
     </DashboardLayout>
   );

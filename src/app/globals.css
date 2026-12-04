@@ -117,17 +117,17 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.15);
+  background: rgba(56, 189, 248, 0.2);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.4);
+  background: rgba(56, 189, 248, 0.45);
 }
 
 /* Custom Selection */
 ::selection {
-  background: rgba(251, 191, 36, 0.2);
+  background: rgba(56, 189, 248, 0.25);
   color: var(--gold-glow);
 }
 

@@ -58,6 +58,8 @@ interface AccountsListProps {
   rules: Record<string, string>;
   duplicateMap: Record<string, number>;
   teamLeads?: any[];
+  initialPlatformId?: string;
+  initialStatus?: string;
 }
 
 export default function AccountsList({
@@ -67,7 +69,9 @@ export default function AccountsList({
   companies,
   rules,
   duplicateMap,
-  teamLeads = []
+  teamLeads = [],
+  initialPlatformId = "ALL",
+  initialStatus = "ALL",
 }: AccountsListProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -109,8 +113,8 @@ export default function AccountsList({
   }, [router]);
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [statusFilter, setStatusFilter] = useState("ALL");
-  const [platformFilter, setPlatformFilter] = useState("ALL");
+  const [statusFilter, setStatusFilter] = useState(initialStatus);
+  const [platformFilter, setPlatformFilter] = useState(initialPlatformId);
   const [teamLeadFilter, setTeamLeadFilter] = useState("ALL");
   const [duplicateModalIdName, setDuplicateModalIdName] = useState<string | null>(null);
   const [accountToDelete, setAccountToDelete] = useState<any | null>(null);
@@ -452,8 +456,14 @@ export default function AccountsList({
       acc.idName.toLowerCase().includes(searchTerm.toLowerCase()) ||
       (acc.company?.name || "").toLowerCase().includes(searchTerm.toLowerCase());
 
-    const matchesStatus = statusFilter === "ALL" 
-      || (statusFilter === "CODE_ISSUE" ? (acc.issueType === "Code Issue") : acc.status === statusFilter);
+    const matchesStatus = statusFilter === "ALL"
+      || (statusFilter === "CODE_ISSUE" ? acc.issueType === "Code Issue"
+        : statusFilter === "MARKETPLACE_ISSUE" ? acc.issueType === "Marketplace Issue"
+        : statusFilter === "IDENTITY_ISSUE" ? acc.issueType === "Identity Issue"
+        : statusFilter === "SUSPENDED" ? acc.issueType === "Suspended"
+        : statusFilter === "UNVERIFIED" ? acc.verificationStatus === "No"
+        : statusFilter === "VERIFIED" ? acc.verificationStatus === "Yes"
+        : acc.status === statusFilter);
     const matchesPlatform = platformFilter === "ALL" || acc.platformId === platformFilter;
 
     const matchesTeamLead = teamLeadFilter === "ALL" ||
@@ -1045,7 +1055,12 @@ export default function AccountsList({
               <option value="IN_PROGRESS">IN PROGRESS</option>
               <option value="COMPLETED">COMPLETED</option>
               <option value="ACTIVE">ACTIVE</option>
+              <option value="VERIFIED">VERIFIED</option>
+              <option value="UNVERIFIED">UNVERIFIED</option>
               <option value="CODE_ISSUE">CODE ISSUE</option>
+              <option value="MARKETPLACE_ISSUE">MARKETPLACE ISSUE</option>
+              <option value="IDENTITY_ISSUE">IDENTITY ISSUE</option>
+              <option value="SUSPENDED">SUSPENDED</option>
               <option value="REJECTED">REJECTED</option>
             </select>
 
