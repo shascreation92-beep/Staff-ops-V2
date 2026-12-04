@@ -98,7 +98,10 @@ export default function AttendanceDashboard({ user }: AttendanceDashboardProps) 
 
   useEffect(() => {
     loadData();
-    const interval = setInterval(loadData, 20000); // refresh every 20s
+    const interval = setInterval(() => {
+      if (document.hidden) return;
+      loadData();
+    }, 20000); // refresh every 20s when tab is visible
     return () => clearInterval(interval);
   }, [user.role]);
 

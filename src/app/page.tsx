@@ -195,14 +195,20 @@ async function renderAuthenticatedDashboard() {
     const vintedCostRule = costRules.find(r => r.key === "vinted_verification_cost");
     const fallbackCostRule = costRules.find(r => r.key === "verification_cost");
 
-    const facebookCost = fbCostRule 
-      ? (parseFloat(fbCostRule.value) || 300) 
-      : fallbackCostRule 
-        ? (parseFloat(fallbackCostRule.value) || 300) 
+    const parseCost = (val: string | undefined) => {
+      if (val === undefined) return 300;
+      const num = parseFloat(val);
+      return Number.isNaN(num) ? 300 : num;
+    };
+
+    const facebookCost = fbCostRule
+      ? parseCost(fbCostRule.value)
+      : fallbackCostRule
+        ? parseCost(fallbackCostRule.value)
         : 300;
 
-    const vintedCost = vintedCostRule 
-      ? (parseFloat(vintedCostRule.value) || 300) 
+    const vintedCost = vintedCostRule
+      ? parseCost(vintedCostRule.value)
       : 300;
 
     // Find FB and Vinted platforms
@@ -212,9 +218,12 @@ async function renderAuthenticatedDashboard() {
     const fbWhere = fbPlatform ? { platformId: fbPlatform.id } : { platform: { name: { contains: "facebook" } } };
     const vintedWhere = vintedPlatform ? { platformId: vintedPlatform.id } : { platform: { name: { contains: "vinted" } } };
 
-  // Fetch team-wise metrics
-  const teamLeadsStats = await Promise.all(
-    companyTeamLeadsList.map(async (tl) => {
+  const isAdminOrIT = !["SALES_ASSOCIATE", "TEAM_LEAD"].includes(user.role);
+
+  // Fetch team-wise metrics (only needed for Admin / Owner / IT views)
+  const teamLeadsStats = isAdminOrIT
+    ? await Promise.all(
+        companyTeamLeadsList.map(async (tl) => {
       // Find team members
       const teamMembers = await db.user.findMany({
         where: { teamLeadId: tl.id, isArchived: false },
@@ -286,7 +295,8 @@ async function renderAuthenticatedDashboard() {
         }
       };
     })
-  );
+  )
+    : [];
 
   const allSalesAssociates = await db.user.findMany({
     where: {
@@ -577,28 +587,30 @@ async function renderAuthenticatedDashboard() {
     gumtreeTotal = _gumtreeTotal; gumtreeVerified = _gumtreeVerified; gumtreeUnverified = _gumtreeUnverified; gumtreeSuspended = _gumtreeSuspended;
   }
 
-  // Fetch Operations & IT Telemetry Data
-  const companyEmployees = await db.employee.findMany({
-    where: {
-      ...companyFilter,
-      isArchived: false
-    },
-    select: {
-      id: true,
-      laptopBrand: true,
-      windowsVersion: true,
-      vpnProvider: true,
-      laptopPassword: true,
-      vpnCredentials: true,
-      user: {
+  // Fetch Operations & IT Telemetry Data (only needed for Admin / Owner / IT views)
+  const companyEmployees = isAdminOrIT
+    ? await db.employee.findMany({
+        where: {
+          ...companyFilter,
+          isArchived: false
+        },
         select: {
           id: true,
-          status: true,
-          lastActiveAt: true
+          laptopBrand: true,
+          windowsVersion: true,
+          vpnProvider: true,
+          laptopPassword: true,
+          vpnCredentials: true,
+          user: {
+            select: {
+              id: true,
+              status: true,
+              lastActiveAt: true
+            }
+          }
         }
-      }
-    }
-  });
+      })
+    : [];
 
   const totalEmployeesCount = companyEmployees.length;
   const fiveMinAgo = new Date(Date.now() - 5 * 60 * 1000);

@@ -18,7 +18,7 @@ const UpdateCompanySchema = z.object({
   name: z.string().min(1, "Company name is required"),
   ownerName: z.string().min(1, "Owner name is required"),
   ownerEmail: z.string().email("Valid owner email is required"),
-  password: z.string().optional(),
+  password: z.string().min(6, "Password must be at least 6 characters").optional().or(z.literal("")),
 });
 
 export async function getCompaniesAction() {

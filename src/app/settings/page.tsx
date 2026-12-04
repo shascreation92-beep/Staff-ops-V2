@@ -6,8 +6,8 @@ import SettingsShard from "@/components/SettingsShard";
 import { decryptCredential } from "@/lib/security";
 
 export default async function SettingsPage() {
-  // Restrict access: Allow Super Admin, Company Owner, IT, Team Lead, and Sales Associate
-  const user = await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT", "TEAM_LEAD", "SALES_ASSOCIATE"]);
+  // Restrict access: Allow Super Admin, Company Owner, and IT Department (matches proxy.ts and Sidebar.tsx)
+  const user = await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT"]);
 
   let companyName = null;
   if (user.companyId) {
