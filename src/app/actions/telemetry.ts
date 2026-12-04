@@ -91,7 +91,6 @@ export async function toggleUserTelemetryPauseAction(targetUserId: string, isPau
     set.delete(targetUserId);
   }
   await savePausedUserIds(set);
-  revalidatePath("/screen-telemetry");
   return { success: true, isPaused, targetUserId };
 }
 
@@ -304,8 +303,7 @@ export async function reportTamperViolationAction(data: {
     }
 
     revalidatePath("/attendance");
-    revalidatePath("/screen-telemetry");
-    return { success: true, logId: tamperRecord.id };
+      return { success: true, logId: tamperRecord.id };
   } catch (error: any) {
     console.error("Failed to report tamper violation:", error);
     return { success: false, error: error.message || "Failed to log tamper violation." };
@@ -426,7 +424,6 @@ export async function getTamperLogsAction() {
 export async function manualCleanOldScreenshotsAction() {
   await enforceAuth(["SUPER_ADMIN", "COMPANY_OWNER", "IT_DEPARTMENT"]);
   await autoCleanOldScreenshotsInternal();
-  revalidatePath("/screen-telemetry");
   return { success: true };
 }
 
@@ -608,6 +605,5 @@ export async function deleteScreenshotsAction(snapshotIds: string[]) {
     }
   });
 
-  revalidatePath("/screen-telemetry");
   return { success: true, count: snapshots.length };
 }

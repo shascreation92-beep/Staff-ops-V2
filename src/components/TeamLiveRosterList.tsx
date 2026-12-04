@@ -116,8 +116,8 @@ export default function TeamLiveRosterList({ initialAccounts, user, activeAssoci
   // Filtered Accounts list
   const filteredAccounts = accountsList.filter(acc => {
     const matchesSearch = 
-      acc.serialCode.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      acc.idName.toLowerCase().includes(searchTerm.toLowerCase());
+      (acc.serialCode || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (acc.idName || "").toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesPlatform = 
       selectedPlatform === "ALL" || 

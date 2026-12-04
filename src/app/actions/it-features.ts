@@ -40,8 +40,6 @@ export async function issueRemoteITCommandAction(data: {
   });
 
   revalidatePath("/it-management");
-  revalidatePath("/workstation-telemetry");
-  revalidatePath("/screen-telemetry");
 
   return { 
     success: true, 
@@ -107,7 +105,6 @@ export async function resolveTamperLogAction(logId: string) {
   });
 
   revalidatePath("/it-management");
-  revalidatePath("/screen-telemetry");
   return { success: true };
 }
 
@@ -244,7 +241,6 @@ export async function createLaptopAssetAction(data: {
   });
 
   revalidatePath("/it-management");
-  revalidatePath("/workstation-telemetry");
   return { success: true, asset };
 }
 
@@ -285,7 +281,6 @@ export async function updateLaptopAssetAction(id: string, data: Partial<{
   });
 
   revalidatePath("/it-management");
-  revalidatePath("/workstation-telemetry");
   return { success: true };
 }
 
@@ -304,6 +299,5 @@ export async function deleteLaptopAssetAction(id: string) {
   });
 
   revalidatePath("/it-management");
-  revalidatePath("/workstation-telemetry");
   return { success: true };
 }
